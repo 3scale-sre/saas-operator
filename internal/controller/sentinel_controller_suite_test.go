@@ -4,8 +4,8 @@ import (
 	"context"
 
 	saasv1alpha1 "github.com/3scale-sre/saas-operator/api/v1alpha1"
+	grafanav1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/grafana/v1beta1"
 	testutil "github.com/3scale-sre/saas-operator/test/util"
-	grafanav1beta1 "github.com/grafana/grafana-operator/v5/api/v1beta1"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	appsv1 "k8s.io/api/apps/v1"

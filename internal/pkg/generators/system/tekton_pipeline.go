@@ -1,7 +1,7 @@
 package system
 
 import (
-	pipelinev1 "github.com/tektoncd/pipeline/pkg/apis/pipeline/v1"
+	pipelinev1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/tekton/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
