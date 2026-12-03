@@ -485,7 +485,7 @@ $(CATALOG_OBJECTS_PATH): opm # Render the current clusterserviceversion yaml fro
 	$(OPM) render $(BUNDLE_IMGS) -oyaml > $(CATALOG_OBJECTS_PATH)
 
 .PHONY: catalog-add-entry
-catalog-add-entry: # Adds a catalog entry if missing
+catalog-add-entry: yq # Adds a catalog entry if missing
 	@if ! grep -Eq 'name: saas-operator\.v$(VERSION)$$' $(CATALOG_CHANNEL_FILE); then \
 		prev=$$($(YQ) '.entries[-1].name' $(CATALOG_CHANNEL_FILE)); \
 		prev_version=$${prev#saas-operator.v}; \
