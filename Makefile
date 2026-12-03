@@ -486,8 +486,16 @@ $(CATALOG_OBJECTS_PATH): opm # Render the current clusterserviceversion yaml fro
 
 .PHONY: catalog-add-entry
 catalog-add-entry: # Adds a catalog entry if missing
-	grep -Eq 'name: saas-operator\.v$(VERSION)$$' $(CATALOG_CHANNEL_FILE) || \
-		yq -i '.entries += {"name": "saas-operator.v$(VERSION)","replaces":"$(shell yq '.entries[-1].name' $(CATALOG_CHANNEL_FILE))"}' $(CATALOG_CHANNEL_FILE)
+	@if ! grep -Eq 'name: saas-operator\.v$(VERSION)$$' $(CATALOG_CHANNEL_FILE); then \
+		prev=$$($(YQ) '.entries[-1].name' $(CATALOG_CHANNEL_FILE)); \
+		prev_version=$${prev#saas-operator.v}; \
+		NAME="saas-operator.v$(VERSION)" PREV="$$prev" \
+			$(YQ) -i '.entries += [{"name": strenv(NAME), "replaces": strenv(PREV)}]' $(CATALOG_CHANNEL_FILE); \
+		if ! echo '$(VERSION)' | grep -q alpha; then \
+			RANGE=">=$$prev_version <$(VERSION)" \
+				$(YQ) -i '.entries[-1].skipRange = strenv(RANGE)' $(CATALOG_CHANNEL_FILE); \
+		fi; \
+	fi
 
 .PHONY: catalog-add-bundle-to-alpha
 catalog-add-bundle-to-alpha: override CATALOG_CHANNEL_FILE=catalog/saas-operator/alpha-channel.yaml
@@ -625,12 +633,14 @@ kind-local-setup:
 
 .PHONY: prepare-alpha-release
 prepare-alpha-release: bump-release generate fmt vet manifests assets vendor bundle ## Generates bundle manifests for alpha channel release
+	$(MAKE) bundle CHANNELS=alpha DEFAULT_CHANNEL=alpha
 
 .PHONY: prepare-stable-release
 prepare-stable-release: bump-release generate fmt vet manifests assets vendor bundle refdocs ## Generates bundle manifests for stable channel release
 	$(MAKE) bundle CHANNELS=alpha,stable DEFAULT_CHANNEL=stable
 
-bump-release: ## Write release name to "pkg/version" package
+bump-release: ## Write the release name to the version package and to the Makefile
+	sed -i 's/^VERSION ?= .*/VERSION ?= $(VERSION)/' Makefile
 	sed -i 's/version string = "v\(.*\)"/version string = "v$(VERSION)"/g' internal/pkg/version/version.go
 
 .PHONY: bundle-publish
@@ -638,10 +648,6 @@ bundle-publish: container-buildx container-pushx bundle-build bundle-push bundle
 
 .PHONY: catalog-publish
 catalog-publish: catalog-build catalog-push catalog-retag-latest ## Builds and pushes the catalog image
-
-.PHONY: get-new-release
-get-new-release: ## Checks if a release with the name $(VERSION) already exists in https://github.com/3scale-sre/saas-operator/releases
-	@hack/new-release.sh v$(VERSION)
 
 .PHONY: catalog-retag-latest
 catalog-retag-latest:
