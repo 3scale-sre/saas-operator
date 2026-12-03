@@ -7,8 +7,8 @@ import (
 	"time"
 
 	saasv1alpha1 "github.com/3scale-sre/saas-operator/api/v1alpha1"
+	externalsecretsv1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1beta1"
 	operatorscheme "github.com/3scale-sre/saas-operator/internal/pkg/scheme"
-	externalsecretsv1beta1 "github.com/external-secrets/external-secrets/apis/externalsecrets/v1beta1"
 	"github.com/google/go-cmp/cmp"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"

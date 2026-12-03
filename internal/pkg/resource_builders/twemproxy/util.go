@@ -5,8 +5,8 @@ import (
 
 	"github.com/3scale-sre/basereconciler/util"
 	saasv1alpha1 "github.com/3scale-sre/saas-operator/api/v1alpha1"
+	pipelinev1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/tekton/v1"
 	"github.com/3scale-sre/saas-operator/internal/pkg/resource_builders/pod"
-	pipelinev1 "github.com/tektoncd/pipeline/pkg/apis/pipeline/v1"
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/utils/ptr"
 )

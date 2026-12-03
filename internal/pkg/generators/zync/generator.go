@@ -6,6 +6,7 @@ import (
 	"github.com/3scale-sre/basereconciler/mutators"
 	"github.com/3scale-sre/basereconciler/resource"
 	saasv1alpha1 "github.com/3scale-sre/saas-operator/api/v1alpha1"
+	grafanav1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/grafana/v1beta1"
 	"github.com/3scale-sre/saas-operator/internal/pkg/generators"
 	"github.com/3scale-sre/saas-operator/internal/pkg/generators/zync/config"
 	"github.com/3scale-sre/saas-operator/internal/pkg/resource_builders/grafanadashboard"
@@ -14,7 +15,6 @@ import (
 	"github.com/3scale-sre/saas-operator/internal/pkg/resource_builders/service"
 	operatorutil "github.com/3scale-sre/saas-operator/internal/pkg/util"
 	deployment_workload "github.com/3scale-sre/saas-operator/internal/pkg/workloads/deployment"
-	grafanav1beta1 "github.com/grafana/grafana-operator/v5/api/v1beta1"
 	monitoringv1 "github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring/v1"
 	appsv1 "k8s.io/api/apps/v1"
 )

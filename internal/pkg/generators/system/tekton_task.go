@@ -1,8 +1,8 @@
 package system
 
 import (
+	pipelinev1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/tekton/v1"
 	"github.com/3scale-sre/saas-operator/internal/pkg/resource_builders/twemproxy"
-	pipelinev1 "github.com/tektoncd/pipeline/pkg/apis/pipeline/v1"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/utils/ptr"
