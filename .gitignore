@@ -31,3 +31,8 @@ kubeconfig
 
 # helm charts
 **/charts
+
+# Generated release artifacts; durable copies live on the catalog branch/snapshots.
+/bundle/
+/bundle.Dockerfile
+/catalog/

@@ -7,15 +7,21 @@
 The operator controller image can be built locally with `container-buildx`; `IMG`
 and `VERSION` override the development defaults.
 
-The default image is [quay.io/3scale-sre/saas-operator](https://quay.io/3scale-sre/saas-operator).
-The Makefile version is a local development default, not the release version ledger.
+The default image is `quay.io/3scale-sre/saas-operator:v0.0.0-dev`.
+The Makefile and checked-in Go version use the development-only identity `0.0.0-dev`,
+not the release version ledger. Keep that default on `main`; the shared publisher
+supplies explicit reserved release versions in separate generated source snapshots.
 
 ## Bundle image
 
-Use `bundle` and `bundle-build` to inspect and build bundles locally.
-`VERSION` selects the OLM version, `IMG` selects the operator image, and `BUNDLE_IMG`
-defaults to `quay.io/3scale-sre/saas-operator-bundle:v$(VERSION)`.
+Run `make bundle` before `make bundle-build`: the generated `bundle/` and root
+`bundle.Dockerfile` are ignored, not checked into `main`. Generation uses source
+manifest/CRD/RBAC/scorecard templates under `config/`, with alpha channel metadata
+by default. `VERSION` selects the OLM version, `IMG` selects the operator image, and
+`BUNDLE_IMG` defaults to `quay.io/3scale-sre/saas-operator-bundle:v$(VERSION)`.
 `CATALOG_IMG` defaults to `quay.io/3scale-sre/saas-operator-catalog:v$(VERSION)`.
+The generated `catalog/` is also ignored; restore the existing graph from the protected
+`catalog` branch before catalog operations rather than initializing an empty catalog.
 
 Publication is owned by the shared publisher, not a local aggregate target.
 See [Release](release.md) for the catalog branch, immutable image references,
