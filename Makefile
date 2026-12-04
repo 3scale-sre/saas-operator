@@ -91,6 +91,23 @@ help: ## Display this help.
 print-%  : ; @echo $($*)
 
 ##@ Development
+.PHONY: update-generated
+update-generated: ## Regenerate all tracked source-derived outputs at the development identity.
+	$(MAKE) vendor VERSION=0.0.0-dev IMG=$(IMAGE_TAG_BASE):v0.0.0-dev
+	$(MAKE) generate VERSION=0.0.0-dev IMG=$(IMAGE_TAG_BASE):v0.0.0-dev
+	$(MAKE) manifests VERSION=0.0.0-dev IMG=$(IMAGE_TAG_BASE):v0.0.0-dev
+	$(MAKE) assets VERSION=0.0.0-dev IMG=$(IMAGE_TAG_BASE):v0.0.0-dev
+	$(MAKE) refdocs VERSION=0.0.0-dev IMG=$(IMAGE_TAG_BASE):v0.0.0-dev
+	$(MAKE) fmt VERSION=0.0.0-dev IMG=$(IMAGE_TAG_BASE):v0.0.0-dev
+
+.PHONY: verify-generated
+verify-generated: update-generated ## Fail if tracked files differ from HEAD or nonignored new files remain.
+	@if ! git diff --exit-code HEAD -- || ! git diff --cached --exit-code HEAD -- || [ -n "$$(git ls-files --others --exclude-standard)" ]; then \
+		echo "Generated source is out of date. Run make update-generated and commit the results."; \
+		git status --short; \
+		exit 1; \
+	fi
+
 
 .PHONY: manifests
 manifests: controller-gen ## Generate WebhookConfiguration, ClusterRole and CustomResourceDefinition objects.
@@ -124,10 +141,10 @@ lint-config: golangci-lint ## Verify golangci-lint linter configuration
 vendor:
 	go mod tidy && go mod vendor
 
-assets: go-bindata ## assets: Generate embedded assets
+.PHONY: assets
+assets: go-bindata ## Generate embedded assets.
 	@echo Generate Go embedded assets files by processing source
-	PATH=$$PATH:$$PWD/bin go generate github.com/3scale-sre/saas-operator/internal/pkg/assets
-
+	PATH="$(dir $(GOBINDATA)):$$PATH" go generate github.com/3scale-sre/saas-operator/internal/pkg/assets
 
 ##@ Test
 
@@ -315,7 +332,7 @@ GOLANGCI_LINT_VERSION ?= v1.63.4
 GINKGO_VERSION ?= $(shell go list -m -f "{{ .Version }}" github.com/onsi/ginkgo/v2)
 CRD_REFDOCS_VERSION ?= v0.3.0
 KIND_VERSION ?= v0.27.0
-GOBINDATA_VERSION ?= latest
+GOBINDATA_VERSION ?= v3.1.2+incompatible
 YQ_VERSION ?= v4.45.2
 HELM_VERSION ?= v3.17.3
 
@@ -361,9 +378,8 @@ $(KIND):
 	$(call go-install-tool,$(KIND),sigs.k8s.io/kind,$(KIND_VERSION))
 
 .PHONY: go-bindata
-go-bindata: $(GOBINDATA) ## Download go-bindata locally if necessary.
-$(GOBINDATA):
-	$(call go-install-tool,$(GOBINDATA),github.com/go-bindata/go-bindata/...,$(GOBINDATA_VERSION))
+go-bindata: $(LOCALBIN) ## Download the pinned go-bindata locally if necessary.
+	$(call go-install-tool,$(GOBINDATA),github.com/go-bindata/go-bindata/go-bindata,$(GOBINDATA_VERSION))
 
 .PHONY: yq
 yq: $(YQ)
@@ -648,6 +664,7 @@ CHANNEL ?= alpha
 
 .PHONY: release-prepare
 release-prepare: ## Prepare and verify the explicitly reserved release version.
+	$(MAKE) verify-generated
 	$(MAKE) prepare-$(CHANNEL)-release
 	@grep -Fxq 'VERSION ?= $(VERSION)' Makefile
 	@grep -Fq 'version string = "v$(VERSION)"' internal/pkg/version/version.go
@@ -655,7 +672,7 @@ release-prepare: ## Prepare and verify the explicitly reserved release version.
 .PHONY: release-check
 release-check: ## Run checks before exposing release artifacts.
 	$(MAKE) test TEST_GH_ACTIONS_OUTPUT=true
-	$(MAKE) e2e-test TEST_GH_ACTIONS_OUTPUT=true
+	$(MAKE) e2e-test TEST_GH_ACTIONS_OUTPUT=true IMG=$(IMAGE_TAG_BASE):test
 
 .PHONY: release-operator-build release-operator-push
 release-operator-build: container-buildx

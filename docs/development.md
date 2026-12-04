@@ -1,5 +1,48 @@
 # Development
 
+## Generated source
+
+After changing dependencies, API types, controller markers or dashboard templates, run:
+
+```bash
+make update-generated
+```
+
+Commit the resulting source changes with the inputs. This is the canonical ordered
+generation command: it refreshes vendored dependencies, DeepCopy code, CRD/RBAC/webhook
+manifests, embedded dashboard assets, API reference documentation and Go formatting.
+It always uses `VERSION=0.0.0-dev` and the corresponding development `IMG`, even
+when invoked by release preparation; it does not generate release bundles or
+catalogs or substitute a reserved release identity.
+
+Generator versions are pinned in the Makefile. Embedded dashboards use
+`go-bindata v3.1.2+incompatible` with fixed mode `0644` and Unix timestamp `1`, so
+checkout timestamps and modes do not change `bindata.go`. The positive timestamp
+is required by the generator's override semantics. Asset names, bytes and real sizes
+remain available through the existing lookup/stat APIs; restored assets remain readable.
+Local development and release generation both use `make assets` and its single
+`go:generate` directive.
+
+The required generated-source PR check runs `make verify-generated`, which regenerates
+these outputs and fails if any tracked file differs from `HEAD` (including staged
+changes), or any nonignored untracked file remains. Run it from a clean checkout after
+committing inputs and generated outputs. It does not reset or stage your files.
+
+If that check fails, either run `make update-generated` locally or download the
+check's repair artifact from the Actions run. From the same PR revision, apply its
+`repair.patch`, review the changes, and commit and push them:
+
+```bash
+git apply --binary /path/to/repair.patch
+git add <changed-generated-files>
+git commit -m "Update generated source"
+git push
+```
+
+The binary patch includes generated additions and deletions. A generator failure is
+still a failing check: inspect its log and fix the input/tool error before relying
+on a possibly partial repair patch.
+
 ## Images
 
 ## Controller image

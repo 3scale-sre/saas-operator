@@ -120,13 +120,20 @@ These targets reuse the native implementation:
 
 | Target | Native operation |
 |---|---|
-| `release-prepare` | `prepare-alpha-release` or `prepare-stable-release`, then generated-version verification |
-| `release-check` | `test` then `e2e-test`, both with `TEST_GH_ACTIONS_OUTPUT=true` |
+| `release-prepare` | `verify-generated` at the fixed development identity, then `prepare-alpha-release` or `prepare-stable-release`, then generated-version verification |
+| `release-check` | `test` then `e2e-test`, both with `TEST_GH_ACTIONS_OUTPUT=true`; e2e builds use `IMG=$(IMAGE_TAG_BASE):test`, never the reserved release tag |
 | `release-operator-build` / `release-operator-push` | `container-buildx` / `container-pushx` |
 | `release-bundle` | `bundle` with alpha metadata for alpha, `alpha,stable` metadata for stable, and `DEFAULT_CHANNEL=$(CHANNEL)`; `IMG` is the operator digest |
 | `release-bundle-build` / `release-bundle-push` / `release-bundle-validate` | `bundle-build` / `bundle-push` / `bundle-validate` |
 | `release-catalog` | channel-specific catalog append, then `catalog-validate`; `BUNDLE_IMGS` is the bundle digest |
 | `release-catalog-build` / `release-catalog-push` | `catalog-build` / `catalog-push` |
+
+Release preparation starts from a clean, committed generated-source baseline and
+rejects unreviewed regeneration before substituting the reserved release identity.
+See [Generated source](development.md#generated-source) for the canonical update
+command and required-check repair patch workflow. Test images use a separate tag
+so a local single-platform e2e image cannot occupy the reserved multi-platform
+release manifest name.
 
 Native generation and validation targets remain available for local inspection.
 `make bundle` uses `VERSION=0.0.0-dev`, alpha metadata and the development operator image;
