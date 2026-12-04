@@ -4,18 +4,22 @@
 
 ## Controller image
 
-The operator controller image lifecycle is managed with the `docker-build` and `docker-push`
-targets using the `IMG` and `VERSION` environment variables.
+The operator controller image can be built locally with `container-buildx`; `IMG`
+and `VERSION` override the development defaults.
 
-By default, the image is [quay.io/3scale-sre/saas-operator](https://quay.io/3scale-sre/saas-operator) and the version is the one hardcoded in the Makefile, which should be changed for release of new versions.
+The default image is [quay.io/3scale-sre/saas-operator](https://quay.io/3scale-sre/saas-operator).
+The Makefile version is a local development default, not the release version ledger.
 
 ## Bundle image
 
-The operator bundle image lifecycle is managed with the `bundle-publish` target using the following variables:
+Use `bundle` and `bundle-build` to inspect and build bundles locally.
+`VERSION` selects the OLM version, `IMG` selects the operator image, and `BUNDLE_IMG`
+defaults to `quay.io/3scale-sre/saas-operator-bundle:v$(VERSION)`.
+`CATALOG_IMG` defaults to `quay.io/3scale-sre/saas-operator-catalog:v$(VERSION)`.
 
-* `VERSION`: the version of the olm release. Should always be the same as the operator version.
-* `BUNDLE_IMG`: the bundle image for the olm release. Default is `quay.io/3scaleops/go-saas-operator-catalog:$(VERSION)`.
-* `CATALOG_IMAGE`: the catalog image. Default is `quay.io/3scaleops/go-saas-operator-catalog:latest`.
+Publication is owned by the shared publisher, not a local aggregate target.
+See [Release](release.md) for the catalog branch, immutable image references,
+required checks and recovery procedure.
 
 ## Running the operator
 

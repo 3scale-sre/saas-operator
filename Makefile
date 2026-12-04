@@ -313,7 +313,7 @@ ENVTEST_VERSION ?= $(shell go list -m -f "{{ .Version }}" sigs.k8s.io/controller
 ENVTEST_K8S_VERSION ?= $(shell go list -m -f "{{ .Version }}" k8s.io/api | awk -F'[v.]' '{printf "1.%d", $$3}')
 GOLANGCI_LINT_VERSION ?= v1.63.4
 GINKGO_VERSION ?= $(shell go list -m -f "{{ .Version }}" github.com/onsi/ginkgo/v2)
-CRD_REFDOCS_VERSION ?= v0.1.0
+CRD_REFDOCS_VERSION ?= v0.3.0
 KIND_VERSION ?= v0.27.0
 GOBINDATA_VERSION ?= latest
 YQ_VERSION ?= v4.45.2
@@ -459,7 +459,7 @@ BUNDLE_IMGS ?= $(BUNDLE_IMG)
 CATALOG_IMG ?= $(IMAGE_TAG_BASE)-catalog:v$(VERSION)
 
 # The image contailer file for the catalog
-CATALOG_CONTAINER_FILE := "catalog/saas-operator.Dockerfile"
+CATALOG_CONTAINER_FILE := "catalog.Dockerfile"
 
 # The image docker context for the catalog
 CATALOG_CONTAINER_CTX := "catalog/"
@@ -643,16 +643,45 @@ bump-release: ## Write the release name to the version package and to the Makefi
 	sed -i 's/^VERSION ?= .*/VERSION ?= $(VERSION)/' Makefile
 	sed -i 's/version string = "v\(.*\)"/version string = "v$(VERSION)"/g' internal/pkg/version/version.go
 
-.PHONY: bundle-publish
-bundle-publish: container-buildx container-pushx bundle-build bundle-push bundle-validate ## Builds and pushes operator and bundle images
+# The shared publisher owns ordering, immutable publication and recovery.
+CHANNEL ?= alpha
 
-.PHONY: catalog-publish
-catalog-publish: catalog-build catalog-push catalog-retag-latest ## Builds and pushes the catalog image
+.PHONY: release-prepare
+release-prepare: ## Prepare and verify the explicitly reserved release version.
+	$(MAKE) prepare-$(CHANNEL)-release
+	@grep -Fxq 'VERSION ?= $(VERSION)' Makefile
+	@grep -Fq 'version string = "v$(VERSION)"' internal/pkg/version/version.go
 
-.PHONY: catalog-retag-latest
-catalog-retag-latest:
-	$(CONTAINER_TOOL) tag $(CATALOG_IMG) $(IMAGE_TAG_BASE)-catalog:latest
-	$(call container-push-multiplatform,$(IMAGE_TAG_BASE)-catalog:latest,$(CONTAINER_TOOL))
+.PHONY: release-check
+release-check: ## Run checks before exposing release artifacts.
+	$(MAKE) test TEST_GH_ACTIONS_OUTPUT=true
+	$(MAKE) e2e-test TEST_GH_ACTIONS_OUTPUT=true
+
+.PHONY: release-operator-build release-operator-push
+release-operator-build: container-buildx
+release-operator-push: container-pushx
+
+.PHONY: release-bundle
+release-bundle: ## Regenerate the bundle with the supplied immutable operator IMG.
+	@if [ "$(CHANNEL)" = stable ]; then \
+		$(MAKE) bundle CHANNELS=alpha,stable DEFAULT_CHANNEL=stable; \
+	else \
+		$(MAKE) bundle CHANNELS=alpha DEFAULT_CHANNEL=alpha; \
+	fi
+
+.PHONY: release-bundle-build release-bundle-push release-bundle-validate
+release-bundle-build: bundle-build
+release-bundle-push: bundle-push
+release-bundle-validate: bundle-validate
+
+.PHONY: release-catalog
+release-catalog: ## Append the supplied immutable BUNDLE_IMGS to the restored catalog.
+	$(MAKE) catalog-add-bundle-to-$(CHANNEL)
+	$(MAKE) catalog-validate
+
+.PHONY: release-catalog-build release-catalog-push
+release-catalog-build: catalog-build
+release-catalog-push: catalog-push
 
 ##@ Other
 
