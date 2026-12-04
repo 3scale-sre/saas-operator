@@ -25,6 +25,8 @@ entries:
     replaces: saas-operator.v0.26.3-alpha.2
   - name: saas-operator.v0.26.3-alpha.4
     replaces: saas-operator.v0.26.3-alpha.3
+  - name: saas-operator.v0.26.3-alpha.5
+    replaces: saas-operator.v0.26.3-alpha.4
 name: alpha
 package: saas-operator
 schema: olm.channel
