@@ -14,17 +14,24 @@ Every merge to `main` publishes an alpha of the patch line `main` is on.
 
 | Step | What runs |
 |---|---|
-| 1 | `alpha-release.yaml` on the merged pull request computes the next version with `hack/next-release-version.sh alpha` |
+| 1 | `alpha-release.yaml` fires on the merged pull request; `release.yaml` computes the next version with `hack/next-release-version.sh alpha` once it holds the repository-wide release lock |
 | 2 | `release.yaml` bumps `VERSION`, regenerates the bundle, builds and pushes the operator and bundle images |
 | 3 | the catalog is updated with the rendered CSV and a new alpha entry |
-| 4 | a pull request labelled `automated/release` is opened; Tide merges it |
+| 4 | a pull request labelled `automated/release` is opened, or the one already open for that version is updated in place and moved to the current `main`; its title names the `main` commit it was built from. Tide merges it |
 | 5 | `catalog.yaml` builds and pushes the catalog image and creates a prerelease |
 
 Staging follows the `alpha` channel with `Automatic` approval, so it upgrades on its
 own. Production follows `stable` with `Manual` approval: the alphas never reach it.
 
-An alpha is discardable. If a later merge supersedes its pull request, the version
-simply never appears in the catalog; the images stay in the registry, unreferenced.
+Runs are serialised on a repository-wide lock and resolve their version inside it, so a
+burst of merges cannot produce two runs that both claim the same alpha. A run that lands
+on the version an open pull request is already preparing updates that pull request
+instead of closing it and opening an identical one.
+
+An alpha is discardable. A later merge that computes a *different* version closes the
+pull request and deletes its branch, and that version simply never appears in the
+catalog; its images stay in the registry, unreferenced. A merge that computes the *same*
+version rebuilds the same pull request, replacing the images under the same tags.
 
 ## Stable
 
@@ -53,8 +60,9 @@ while a stable release is open is skipped, and the next merge picks it up.
 
 Every stage is idempotent:
 
-- the release pull request is reopened on re-run; images are pushed again under the same
-  tags;
+- the release pull request is updated in place on re-run when it is still open, and
+  opened again when it is not; images are pushed again under the same tags, so a rebuild
+  of the same version replaces them;
 - `catalog.yaml` skips tagging when the GitHub release already exists, and can be
   re-run from the Actions tab with `workflow_dispatch`;
 - `catalog-add-entry` refuses to add an entry that is already present.
