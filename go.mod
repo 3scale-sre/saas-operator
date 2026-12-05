@@ -6,7 +6,7 @@ go 1.26.0
 // replace github.com/3scale-sre/basereconciler => /home/rvazquez/projects/basereconciler
 
 require (
-	dario.cat/mergo v1.0.1
+	dario.cat/mergo v1.0.2
 	github.com/3scale-sre/basereconciler v0.7.1
 	github.com/3scale-sre/marin3r/api v0.13.5
 	github.com/MakeNowJust/heredoc v1.0.0
@@ -18,7 +18,7 @@ require (
 	github.com/evanphx/json-patch v5.9.11+incompatible
 	github.com/go-logr/logr v1.4.4
 	github.com/go-redis/redis/v8 v8.11.5
-	github.com/go-test/deep v1.1.1
+	github.com/go-test/deep v1.1.2
 	github.com/golang/protobuf v1.5.4
 	github.com/google/go-cmp v0.7.0
 	github.com/goombaio/namegenerator v0.0.0-20181006234301-989e774b106e
@@ -26,7 +26,7 @@ require (
 	github.com/onsi/ginkgo/v2 v2.34.0
 	github.com/onsi/gomega v1.44.0
 	github.com/phayes/freeport v0.0.0-20220201140144-74d24b5ae9f5
-	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.82.1
+	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.82.2
 	github.com/prometheus/client_golang v1.25.0
 	github.com/prometheus/client_model v0.6.3
 	github.com/robfig/cron/v3 v3.0.1
@@ -34,9 +34,9 @@ require (
 	go.uber.org/zap v1.28.0
 	golang.org/x/crypto v0.59.0
 	google.golang.org/protobuf v1.36.12
-	k8s.io/api v0.33.9
-	k8s.io/apimachinery v0.33.9
-	k8s.io/client-go v0.33.9
+	k8s.io/api v0.33.13
+	k8s.io/apimachinery v0.33.13
+	k8s.io/client-go v0.33.13
 	sigs.k8s.io/controller-runtime v0.21.0
 	sigs.k8s.io/yaml v1.6.0
 )
@@ -88,8 +88,8 @@ require (
 	github.com/google/pprof v0.0.0-20260402051712-545e8a4df936 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674 // indirect
-	github.com/huandu/go-clone v1.7.3 // indirect
-	github.com/huandu/go-clone/generic v1.7.3
+	github.com/huandu/go-clone v1.7.5 // indirect
+	github.com/huandu/go-clone/generic v1.7.5
 	github.com/josharian/intern v1.0.0 // indirect
 	github.com/json-iterator/go v1.1.12 // indirect
 	github.com/mailru/easyjson v0.9.0 // indirect
