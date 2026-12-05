@@ -46,15 +46,24 @@ APISpec is the configuration for main Zync api component
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | 
-| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | 
-| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | 
-| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
-| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | 
+| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | Optional: \{} +
+
+| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | Optional: \{} +
+
+| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | Optional: \{} +
+
+| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | Optional: \{} +
+
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
+| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | Optional: \{} +
+
 |===
 
 
@@ -75,8 +84,10 @@ AddressSpec allows the definition of an address
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`host`* __string__ | Defines the address host + |  | 
-| *`port`* __integer__ | Defines the address port + |  | 
+| *`host`* __string__ | Defines the address host + |  | Optional: \{} +
+
+| *`port`* __integer__ | Defines the address port + |  | Optional: \{} +
+
 |===
 
 
@@ -106,8 +117,10 @@ AddressSpec allows the definition of an address
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`health`* __string__ | Health is the overall health of the custom resource + |  | 
-| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | 
+| *`health`* __string__ | Health is the overall health of the custom resource + |  | Optional: \{} +
+
+| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | Optional: \{} +
+
 |===
 
 
@@ -154,8 +167,10 @@ ApicastConfig configures app behavior for Apicast
 | *`configurationCache`* __integer__ | Apicast configurations cache TTL + |  | 
 | *`threescalePortalEndpoint`* __string__ | Endpoint to request proxy configurations to + |  | 
 | *`logLevel`* __string__ | Openresty log level + |  | Enum: [debug info notice warn error crit alert emerg] +
+Optional: \{} +
 
 | *`oidcLogLevel`* __string__ | OpenID Connect integration log level + |  | Enum: [debug info notice warn error crit alert emerg] +
+Optional: \{} +
 
 |===
 
@@ -177,25 +192,39 @@ ApicastEnvironmentSpec is the configuration for an Apicast environment
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | 
-| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | 
-| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | 
-| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | 
-| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | 
+| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | Optional: \{} +
+
+| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | Optional: \{} +
+
+| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | Optional: \{} +
+
+| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | Optional: \{} +
+
+| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | Optional: \{} +
+
 | *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-apicastconfig[$$ApicastConfig$$]__ | Application specific configuration options for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
 | *`canary`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-canary[$$Canary$$]__ | Canary defines spec changes for the canary Deployment. If +
-left unset the canary Deployment wil not be created. + |  | 
-| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | 
+left unset the canary Deployment wil not be created. + |  | Optional: \{} +
+
+| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | Optional: \{} +
+
 | *`endpoint`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-endpoint[$$Endpoint$$]__ | The external endpoint/s for the component +
-DEPRECATED + |  | 
+DEPRECATED + |  | Optional: \{} +
+
 | *`marin3r`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-marin3rsidecarspec[$$Marin3rSidecarSpec$$]__ | Marin3r configures the Marin3r sidecars for the component +
-DEPRECATED + |  | 
+DEPRECATED + |  | Optional: \{} +
+
 | *`loadBalancer`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-elasticloadbalancerspec[$$ElasticLoadBalancerSpec$$]__ | Configures the AWS load balancer for the component +
-DEPRECATED + |  | 
+DEPRECATED + |  | Optional: \{} +
+
 |===
 
 
@@ -218,7 +247,8 @@ ApicastSpec defines the desired state of Apicast
 | Field | Description | Default | Validation
 | *`staging`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-apicastenvironmentspec[$$ApicastEnvironmentSpec$$]__ | Configures the staging Apicast environment + |  | 
 | *`production`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-apicastenvironmentspec[$$ApicastEnvironmentSpec$$]__ | Configures the production Apicast environment + |  | 
-| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | 
+| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | Optional: \{} +
+
 |===
 
 
@@ -239,8 +269,10 @@ ApicastStatus defines the observed state of Apicast
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`health`* __string__ | Health is the overall health of the custom resource + |  | 
-| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | 
+| *`health`* __string__ | Health is the overall health of the custom resource + |  | Optional: \{} +
+
+| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | Optional: \{} +
+
 |===
 
 
@@ -265,8 +297,10 @@ AssetsSpec has configuration to access assets in AWS s3
 | *`region`* __string__ | AWS S3 region + |  | 
 | *`accessKey`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | AWS access key + |  | 
 | *`secretKey`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | AWS secret access key + |  | 
-| *`host`* __string__ | Assets host (CDN) + |  | 
-| *`s3Endpoint`* __string__ | Assets custom S3 endpoint + |  | 
+| *`host`* __string__ | Assets host (CDN) + |  | Optional: \{} +
+
+| *`s3Endpoint`* __string__ | Assets custom S3 endpoint + |  | Optional: \{} +
+
 |===
 
 
@@ -310,16 +344,21 @@ AutoSSLConfig defines configuration options for the component
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`logLevel`* __string__ | Sets the nginx log level + |  | 
-| *`acmeStaging`* __boolean__ | Enables/disables the Let's Encrypt staging ACME endpoint + |  | 
+| *`logLevel`* __string__ | Sets the nginx log level + |  | Optional: \{} +
+
+| *`acmeStaging`* __boolean__ | Enables/disables the Let's Encrypt staging ACME endpoint + |  | Optional: \{} +
+
 | *`contactEmail`* __string__ | Defines an email address for Let's Encrypt notifications + |  | 
 | *`proxyEndpoint`* __string__ | The endpoint to proxy_pass requests to + |  | 
 | *`verificationEndpoint`* __string__ | The endpoint used to validate if certificate generation is allowed +
 for the domain + |  | 
-| *`domainWhitelist`* __string array__ | List of domains that will bypass domain verification + |  | 
-| *`domainBlacklist`* __string array__ | List of domains that will never get autogenerated certificates + |  | 
+| *`domainWhitelist`* __string array__ | List of domains that will bypass domain verification + |  | Optional: \{} +
+
+| *`domainBlacklist`* __string array__ | List of domains that will never get autogenerated certificates + |  | Optional: \{} +
+
 | *`redisHost`* __string__ | Host for the redis database to store certificates + |  | 
-| *`redisPort`* __integer__ | Port for the redis database to store certificates + |  | 
+| *`redisPort`* __integer__ | Port for the redis database to store certificates + |  | Optional: \{} +
+
 |===
 
 
@@ -340,24 +379,38 @@ AutoSSLSpec defines the desired state of AutoSSL
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | 
-| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | 
-| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | 
-| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | 
-| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | 
-| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | 
+| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | Optional: \{} +
+
+| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | Optional: \{} +
+
+| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | Optional: \{} +
+
+| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | Optional: \{} +
+
+| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | Optional: \{} +
+
+| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | Optional: \{} +
+
 | *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-autosslconfig[$$AutoSSLConfig$$]__ | Application specific configuration options for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
 | *`canary`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-canary[$$Canary$$]__ | Canary defines spec changes for the canary Deployment. If +
-left unset the canary Deployment wil not be created. + |  | 
-| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | 
+left unset the canary Deployment wil not be created. + |  | Optional: \{} +
+
+| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | Optional: \{} +
+
 | *`endpoint`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-endpoint[$$Endpoint$$]__ | The external endpoint/s for the component +
-DEPRECATED + |  | 
+DEPRECATED + |  | Optional: \{} +
+
 | *`loadBalancer`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-elasticloadbalancerspec[$$ElasticLoadBalancerSpec$$]__ | Configures the AWS load balancer for the component +
-DEPRECATED + |  | 
+DEPRECATED + |  | Optional: \{} +
+
 |===
 
 
@@ -378,8 +431,10 @@ AutoSSLStatus defines the observed state of AutoSSL
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`health`* __string__ | Health is the overall health of the custom resource + |  | 
-| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | 
+| *`health`* __string__ | Health is the overall health of the custom resource + |  | Optional: \{} +
+
+| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | Optional: \{} +
+
 |===
 
 
@@ -423,17 +478,22 @@ BackendConfig configures app behavior for Backend
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`rackEnv`* __string__ | Rack environment + |  | 
-| *`masterServiceID`* __integer__ | Master service account ID in Porta + |  | 
+| *`rackEnv`* __string__ | Rack environment + |  | Optional: \{} +
+
+| *`masterServiceID`* __integer__ | Master service account ID in Porta + |  | Optional: \{} +
+
 | *`redisStorageDSN`* __string__ | Redis Storage DSN + |  | 
 | *`redisQueuesDSN`* __string__ | Redis Queues DSN + |  | 
-| *`externalSecret`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-externalsecret[$$ExternalSecret$$]__ | External Secret common configuration + |  | 
+| *`externalSecret`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-externalsecret[$$ExternalSecret$$]__ | External Secret common configuration + |  | Optional: \{} +
+
 | *`systemEventsHookURL`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | A reference to the secret holding the backend-system-events-hook URL + |  | 
 | *`systemEventsHookPassword`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | A reference to the secret holding the backend-system-events-hook password + |  | 
 | *`internalAPIUser`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | A reference to the secret holding the backend-internal-api user + |  | 
 | *`internalAPIPassword`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | A reference to the secret holding the backend-internal-api password + |  | 
-| *`errorMonitoringService`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | A reference to the secret holding the backend-error-monitoring service + |  | 
-| *`errorMonitoringKey`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | A reference to the secret holding the backend-error-monitoring key + |  | 
+| *`errorMonitoringService`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | A reference to the secret holding the backend-error-monitoring service + |  | Optional: \{} +
+
+| *`errorMonitoringKey`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | A reference to the secret holding the backend-error-monitoring key + |  | Optional: \{} +
+
 |===
 
 
@@ -454,13 +514,18 @@ BackendSpec defines the desired state of Backend
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | 
+| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | Optional: \{} +
+
 | *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-backendconfig[$$BackendConfig$$]__ | Application specific configuration options for the component + |  | 
-| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | 
+| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | Optional: \{} +
+
 | *`listener`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-listenerspec[$$ListenerSpec$$]__ | Configures the backend listener + |  | 
-| *`worker`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workerspec[$$WorkerSpec$$]__ | Configures the backend worker + |  | 
-| *`cron`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-cronspec[$$CronSpec$$]__ | Configures the backend cron + |  | 
-| *`twemproxy`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-twemproxyspec[$$TwemproxySpec$$]__ | Configures twemproxy + |  | 
+| *`worker`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workerspec[$$WorkerSpec$$]__ | Configures the backend worker + |  | Optional: \{} +
+
+| *`cron`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-cronspec[$$CronSpec$$]__ | Configures the backend cron + |  | Optional: \{} +
+
+| *`twemproxy`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-twemproxyspec[$$TwemproxySpec$$]__ | Configures twemproxy + |  | Optional: \{} +
+
 |===
 
 
@@ -481,8 +546,10 @@ BackendStatus defines the observed state of Backend
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`health`* __string__ | Health is the overall health of the custom resource + |  | 
-| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | 
+| *`health`* __string__ | Health is the overall health of the custom resource + |  | Optional: \{} +
+
+| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | Optional: \{} +
+
 |===
 
 
@@ -522,7 +589,8 @@ BugsnagSpec has configuration for Bugsnag integration
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`releaseStage`* __string__ | Release Stage to identify environment + |  | 
+| *`releaseStage`* __string__ | Release Stage to identify environment + |  | Optional: \{} +
+
 | *`apiKey`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | API key + |  | 
 |===
 
@@ -567,7 +635,8 @@ CORSProxyConfig defines configuration options for the component
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`externalSecret`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-externalsecret[$$ExternalSecret$$]__ | External Secret common configuration + |  | 
+| *`externalSecret`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-externalsecret[$$ExternalSecret$$]__ | External Secret common configuration + |  | Optional: \{} +
+
 | *`systemDatabaseDSN`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | System database connection string + |  | 
 |===
 
@@ -589,18 +658,29 @@ CORSProxySpec defines the desired state of CORSProxy
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | 
-| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | 
-| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | 
-| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | 
-| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | 
-| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | 
+| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | Optional: \{} +
+
+| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | Optional: \{} +
+
+| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | Optional: \{} +
+
+| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | Optional: \{} +
+
+| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | Optional: \{} +
+
+| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | Optional: \{} +
+
 | *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-corsproxyconfig[$$CORSProxyConfig$$]__ | Application specific configuration options for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
-| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | 
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
+| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | Optional: \{} +
+
 |===
 
 
@@ -621,8 +701,10 @@ CORSProxyStatus defines the observed state of CORSProxy
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`health`* __string__ | Health is the overall health of the custom resource + |  | 
-| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | 
+| *`health`* __string__ | Health is the overall health of the custom resource + |  | Optional: \{} +
+
+| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | Optional: \{} +
+
 |===
 
 
@@ -649,11 +731,15 @@ Canary allows the definition of a canary Deployment
 |===
 | Field | Description | Default | Validation
 | *`sendTraffic`* __boolean__ | SendTraffic controls if traffic is sent to the canary + |  | 
-| *`imageName`* __string__ | ImageName to use for the canary Deployment + |  | 
-| *`imageTag`* __string__ | ImageTag to use for the canary Deployment + |  | 
-| *`replicas`* __integer__ | Number of replicas for the canary Deployment + |  | 
+| *`imageName`* __string__ | ImageName to use for the canary Deployment + |  | Optional: \{} +
+
+| *`imageTag`* __string__ | ImageTag to use for the canary Deployment + |  | Optional: \{} +
+
+| *`replicas`* __integer__ | Number of replicas for the canary Deployment + |  | Optional: \{} +
+
 | *`patches`* __string array__ | Patches to apply for the canary Deployment. Patches are expected +
-to be JSON documents as an RFC 6902 patches. + |  | 
+to be JSON documents as an RFC 6902 patches. + |  | Optional: \{} +
+
 |===
 
 
@@ -676,10 +762,14 @@ CronSpec is the configuration for Backend Cron
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`replicas`* __integer__ | Number of replicas for the component + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
+| *`replicas`* __integer__ | Number of replicas for the component + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
 |===
 
 
@@ -701,9 +791,11 @@ CronSpec is the configuration for Backend Cron
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`type`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#deploymentstrategytype-v1-apps[$$DeploymentStrategyType$$]__ | Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate. + |  | 
+| *`type`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#deploymentstrategytype-v1-apps[$$DeploymentStrategyType$$]__ | Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate. + |  | Optional: \{} +
+
 | *`rollingUpdate`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#rollingupdatedeployment-v1-apps[$$RollingUpdateDeployment$$]__ | Rolling update config params. Present only if DeploymentStrategyType = +
-RollingUpdate. + |  | 
+RollingUpdate. + |  | Optional: \{} +
+
 |===
 
 
@@ -747,22 +839,35 @@ EchoAPISpec defines the desired state of echoapi
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | 
-| *`replicas`* __integer__ | Configures the Grafana Dashboard for the component + |  | 
-| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Resource requirements for the component + |  | 
-| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Number of replicas (ignored if hpa is enabled) for the component + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | 
-| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | 
-| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
-| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | 
+| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | Optional: \{} +
+
+| *`replicas`* __integer__ | Configures the Grafana Dashboard for the component + |  | Optional: \{} +
+
+| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Number of replicas (ignored if hpa is enabled) for the component + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | Optional: \{} +
+
+| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | Optional: \{} +
+
+| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | Optional: \{} +
+
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
+| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | Optional: \{} +
+
 | *`endpoint`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-endpoint[$$Endpoint$$]__ | The external endpoint/s for the component +
-DEPRECATED + |  | 
+DEPRECATED + |  | Optional: \{} +
+
 | *`marin3r`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-marin3rsidecarspec[$$Marin3rSidecarSpec$$]__ | Marin3r configures the Marin3r sidecars for the component +
-DEPRECATED + |  | 
+DEPRECATED + |  | Optional: \{} +
+
 | *`loadBalancer`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-networkloadbalancerspec[$$NetworkLoadBalancerSpec$$]__ | Configures the AWS load balancer for the component +
-DEPRECATED + |  | 
+DEPRECATED + |  | Optional: \{} +
+
 |===
 
 
@@ -783,8 +888,10 @@ EchoAPIStatus defines the observed state of EchoAPI
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`health`* __string__ | Health is the overall health of the custom resource + |  | 
-| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | 
+| *`health`* __string__ | Health is the overall health of the custom resource + |  | Optional: \{} +
+
+| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | Optional: \{} +
+
 |===
 
 
@@ -807,14 +914,22 @@ ElasticLoadBalancerSpec configures the AWS load balancer for the component
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`proxyProtocol`* __boolean__ | Enables/disbles use of proxy protocol in the load balancer + |  | 
-| *`crossZoneLoadBalancingEnabled`* __boolean__ | Enables/disables cross zone load balancing + |  | 
-| *`connectionDrainingEnabled`* __boolean__ | Enables/disables connection draining + |  | 
-| *`connectionDrainingTimeout`* __integer__ | Sets the timeout for connection draining + |  | 
-| *`healthcheckHealthyThreshold`* __integer__ | Sets the healthy threshold for the load balancer + |  | 
-| *`healthcheckUnhealthyThreshold`* __integer__ | Sets the unhealthy threshold for the load balancer + |  | 
-| *`healthcheckInterval`* __integer__ | Sets the interval between health checks + |  | 
-| *`healthcheckTimeout`* __integer__ | Sets the timeout for the health check + |  | 
+| *`proxyProtocol`* __boolean__ | Enables/disbles use of proxy protocol in the load balancer + |  | Optional: \{} +
+
+| *`crossZoneLoadBalancingEnabled`* __boolean__ | Enables/disables cross zone load balancing + |  | Optional: \{} +
+
+| *`connectionDrainingEnabled`* __boolean__ | Enables/disables connection draining + |  | Optional: \{} +
+
+| *`connectionDrainingTimeout`* __integer__ | Sets the timeout for connection draining + |  | Optional: \{} +
+
+| *`healthcheckHealthyThreshold`* __integer__ | Sets the healthy threshold for the load balancer + |  | Optional: \{} +
+
+| *`healthcheckUnhealthyThreshold`* __integer__ | Sets the unhealthy threshold for the load balancer + |  | Optional: \{} +
+
+| *`healthcheckInterval`* __integer__ | Sets the interval between health checks + |  | Optional: \{} +
+
+| *`healthcheckTimeout`* __integer__ | Sets the timeout for the health check + |  | Optional: \{} +
+
 |===
 
 
@@ -881,8 +996,10 @@ ExternalSecret is a reference to the ExternalSecret common configuration
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`secretStoreRef`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-externalsecretsecretstorereferencespec[$$ExternalSecretSecretStoreReferenceSpec$$]__ | SecretStoreRef defines which SecretStore to use when fetching the secret data + |  | 
-| *`refreshInterval`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#duration-v1-meta[$$Duration$$]__ | RefreshInterval is the amount of time before the values reading again from the SecretStore provider (duration) + |  | 
+| *`secretStoreRef`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-externalsecretsecretstorereferencespec[$$ExternalSecretSecretStoreReferenceSpec$$]__ | SecretStoreRef defines which SecretStore to use when fetching the secret data + |  | Optional: \{} +
+
+| *`refreshInterval`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#duration-v1-meta[$$Duration$$]__ | RefreshInterval is the amount of time before the values reading again from the SecretStore provider (duration) + |  | Optional: \{} +
+
 |===
 
 
@@ -903,8 +1020,10 @@ ExternalSecretSecretStoreReferenceSpec is a reference to a secret store
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`name`* __string__ | The Vault secret store reference name + |  | 
-| *`kind`* __string__ | The Vault secret store reference kind + |  | 
+| *`name`* __string__ | The Vault secret store reference name + |  | Optional: \{} +
+
+| *`kind`* __string__ | The Vault secret store reference kind + |  | Optional: \{} +
+
 |===
 
 
@@ -955,8 +1074,10 @@ GrafanaDashboardSpec configures the Grafana Dashboard for the component
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`selectorKey`* __string__ | Label key used by grafana-operator for dashboard discovery + |  | 
-| *`selectorValue`* __string__ | Label value used by grafana-operator for dashboard discovery + |  | 
+| *`selectorKey`* __string__ | Label key used by grafana-operator for dashboard discovery + |  | Optional: \{} +
+
+| *`selectorValue`* __string__ | Label value used by grafana-operator for dashboard discovery + |  | Optional: \{} +
+
 |===
 
 
@@ -991,15 +1112,20 @@ HorizontalPodAutoscalerSpec defines the HPA for the component
 can scale down.  It defaults to 1 pod.  minReplicas is allowed to be 0 if the +
 alpha feature gate HPAScaleToZero is enabled and at least one Object or External +
 metric is configured.  Scaling is active as long as at least one metric value is +
-available. + |  | 
-| *`maxReplicas`* __integer__ | Upper limit for the number of replicas to which the autoscaler can scale up. +
-It cannot be less that minReplicas. + |  | 
-| *`resourceName`* __string__ | Target resource used to autoscale (cpu/memory) + |  | Enum: [cpu memory] +
+available. + |  | Optional: \{} +
 
-| *`resourceUtilization`* __integer__ | A percentage indicating the target resource consumption used to autoscale + |  | 
+| *`maxReplicas`* __integer__ | Upper limit for the number of replicas to which the autoscaler can scale up. +
+It cannot be less that minReplicas. + |  | Optional: \{} +
+
+| *`resourceName`* __string__ | Target resource used to autoscale (cpu/memory) + |  | Enum: [cpu memory] +
+Optional: \{} +
+
+| *`resourceUtilization`* __integer__ | A percentage indicating the target resource consumption used to autoscale + |  | Optional: \{} +
+
 | *`behavior`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#horizontalpodautoscalerbehavior-v2-autoscaling[$$HorizontalPodAutoscalerBehavior$$]__ | Behavior configures the scaling behavior of the target +
 in both Up and Down directions (scaleUp and scaleDown fields respectively). +
-If not set, the default HPAScalingRules for scale up and scale down are used. + |  | 
+If not set, the default HPAScalingRules for scale up and scale down are used. + |  | Optional: \{} +
+
 |===
 
 
@@ -1034,11 +1160,15 @@ ImageSpec defines the image for the component
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`name`* __string__ | Docker repository of the image + |  | 
-| *`tag`* __string__ | Image tag + |  | 
+| *`name`* __string__ | Docker repository of the image + |  | Optional: \{} +
+
+| *`tag`* __string__ | Image tag + |  | Optional: \{} +
+
 | *`pullSecretName`* __string__ | Name of the Secret that holds quay.io credentials to access +
-the image repository + |  | 
-| *`pullPolicy`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#pullpolicy-v1-core[$$PullPolicy$$]__ | Pull policy for the image + |  | 
+the image repository + |  | Optional: \{} +
+
+| *`pullPolicy`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#pullpolicy-v1-core[$$PullPolicy$$]__ | Pull policy for the image + |  | Optional: \{} +
+
 |===
 
 
@@ -1060,10 +1190,14 @@ ListenerConfig configures app behavior for Backend Listener
 |===
 | Field | Description | Default | Validation
 | *`logFormat`* __string__ | Listener log format + |  | Enum: [test json] +
+Optional: \{} +
 
-| *`redisAsync`* __boolean__ | Enable (true) or disable (false) listener redis async mode + |  | 
-| *`listenerWorkers`* __integer__ | Number of worker processes per listener pod + |  | 
-| *`legacyReferrerFilters`* __boolean__ | Enable (true) or disable (false) Legacy Referrer Filters + |  | 
+| *`redisAsync`* __boolean__ | Enable (true) or disable (false) listener redis async mode + |  | Optional: \{} +
+
+| *`listenerWorkers`* __integer__ | Number of worker processes per listener pod + |  | Optional: \{} +
+
+| *`legacyReferrerFilters`* __boolean__ | Enable (true) or disable (false) Legacy Referrer Filters + |  | Optional: \{} +
+
 |===
 
 
@@ -1086,24 +1220,38 @@ ListenerSpec is the configuration for Backend Listener
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-listenerconfig[$$ListenerConfig$$]__ | Listener specific configuration options for the component element + |  | 
-| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | 
-| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | 
-| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | 
-| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
+| *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-listenerconfig[$$ListenerConfig$$]__ | Listener specific configuration options for the component element + |  | Optional: \{} +
+
+| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | Optional: \{} +
+
+| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | Optional: \{} +
+
+| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | Optional: \{} +
+
+| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | Optional: \{} +
+
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
 | *`canary`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-canary[$$Canary$$]__ | Canary defines spec changes for the canary Deployment. If +
-left unset the canary Deployment wil not be created. + |  | 
-| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | 
+left unset the canary Deployment wil not be created. + |  | Optional: \{} +
+
+| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | Optional: \{} +
+
 | *`endpoint`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-endpoint[$$Endpoint$$]__ | The external endpoint/s for the component +
-DEPRECATED + |  | 
+DEPRECATED + |  | Optional: \{} +
+
 | *`marin3r`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-marin3rsidecarspec[$$Marin3rSidecarSpec$$]__ | Marin3r configures the Marin3r sidecars for the component +
-DEPRECATED + |  | 
+DEPRECATED + |  | Optional: \{} +
+
 | *`loadBalancer`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-networkloadbalancerspec[$$NetworkLoadBalancerSpec$$]__ | Configures the AWS load balancer for the component +
-DEPRECATED + |  | 
+DEPRECATED + |  | Optional: \{} +
+
 |===
 
 
@@ -1164,9 +1312,12 @@ MappingServiceConfig configures app behavior for MappingService
 |===
 | Field | Description | Default | Validation
 | *`apiHost`* __string__ | System endpoint to fetch proxy configs from + |  | 
-| *`previewBaseDomain`* __string__ | Base domain to replace the proxy configs base domain + |  | 
-| *`logLevel`* __string__ | Openresty log level + |  | 
-| *`externalSecret`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-externalsecret[$$ExternalSecret$$]__ | External Secret common configuration + |  | 
+| *`previewBaseDomain`* __string__ | Base domain to replace the proxy configs base domain + |  | Optional: \{} +
+
+| *`logLevel`* __string__ | Openresty log level + |  | Optional: \{} +
+
+| *`externalSecret`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-externalsecret[$$ExternalSecret$$]__ | External Secret common configuration + |  | Optional: \{} +
+
 | *`systemAdminToken`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | A reference to the secret holding the system admin token + |  | 
 |===
 
@@ -1188,18 +1339,29 @@ MappingServiceSpec defines the desired state of MappingService
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | 
-| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | 
-| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | 
-| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | 
-| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | 
-| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | 
+| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | Optional: \{} +
+
+| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | Optional: \{} +
+
+| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | Optional: \{} +
+
+| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | Optional: \{} +
+
+| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | Optional: \{} +
+
+| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | Optional: \{} +
+
 | *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-mappingserviceconfig[$$MappingServiceConfig$$]__ | Application specific configuration options for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
-| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | 
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
+| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | Optional: \{} +
+
 |===
 
 
@@ -1220,8 +1382,10 @@ MappingServiceStatus defines the observed state of MappingService
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`health`* __string__ | Health is the overall health of the custom resource + |  | 
-| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | 
+| *`health`* __string__ | Health is the overall health of the custom resource + |  | Optional: \{} +
+
+| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | Optional: \{} +
+
 |===
 
 
@@ -1245,18 +1409,27 @@ Marin3rSidecarSpec defines the marin3r sidecar for the component
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`nodeID`* __string__ | The NodeID that identifies the Envoy sidecar to the DiscoveryService + |  | 
-| *`envoyAPIVersion`* __string__ | The Envoy API version to use + |  | Enum: [v3] +
+| *`nodeID`* __string__ | The NodeID that identifies the Envoy sidecar to the DiscoveryService + |  | Optional: \{} +
 
-| *`envoyImage`* __string__ | The Envoy iamge to use + |  | 
-| *`ports`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-sidecarport[$$SidecarPort$$] array__ | The ports that the sidecar exposes + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Compute Resources required by the sidecar container. + |  | 
-| *`shtdnmgrPort`* __integer__ | The port where Marin3r's shutdown manager listens + |  | 
-| *`shtdnmgrExtraLifecycleHooks`* __string array__ | Extra containers to sync with the shutdown manager upon pod termination + |  | 
-| *`extraPodAnnotations`* __object (keys:string, values:string)__ | Extra annotations to pass the Pod to further configure the sidecar container. + |  | 
+| *`envoyAPIVersion`* __string__ | The Envoy API version to use + |  | Enum: [v3] +
+Optional: \{} +
+
+| *`envoyImage`* __string__ | The Envoy iamge to use + |  | Optional: \{} +
+
+| *`ports`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-sidecarport[$$SidecarPort$$] array__ | The ports that the sidecar exposes + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Compute Resources required by the sidecar container. + |  | Optional: \{} +
+
+| *`shtdnmgrPort`* __integer__ | The port where Marin3r's shutdown manager listens + |  | Optional: \{} +
+
+| *`shtdnmgrExtraLifecycleHooks`* __string array__ | Extra containers to sync with the shutdown manager upon pod termination + |  | Optional: \{} +
+
+| *`extraPodAnnotations`* __object (keys:string, values:string)__ | Extra annotations to pass the Pod to further configure the sidecar container. + |  | Optional: \{} +
+
 | *`dynamicConfigs`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-mapofenvoydynamicconfig[$$MapOfEnvoyDynamicConfig$$]__ | Envoy dynamic configuration. Populating this field causes the operator +
 to create a Marin3r EnvoyConfig resource, so Marin3r must be installed +
-in the cluster. + |  | 
+in the cluster. + |  | Optional: \{} +
+
 |===
 
 
@@ -1280,7 +1453,8 @@ monitored by the Sentinel resource
 | Field | Description | Default | Validation
 | *`name`* __string__ | Name is the name of the redis shard + |  | 
 | *`servers`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-redisserverdetails[$$RedisServerDetails$$])__ | Server is a map intended to store configuration information +
-of each of the RedisServer instances that belong to the MonitoredShard + |  | 
+of each of the RedisServer instances that belong to the MonitoredShard + |  | Optional: \{} +
+
 |===
 
 
@@ -1303,7 +1477,8 @@ _Underlying type:_ _xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api
 | Field | Description | Default | Validation
 | *`name`* __string__ | Name is the name of the redis shard + |  | 
 | *`servers`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-redisserverdetails[$$RedisServerDetails$$])__ | Server is a map intended to store configuration information +
-of each of the RedisServer instances that belong to the MonitoredShard + |  | 
+of each of the RedisServer instances that belong to the MonitoredShard + |  | Optional: \{} +
+
 |===
 
 
@@ -1326,11 +1501,16 @@ NetworkLoadBalancerSpec configures the AWS NLB load balancer for the component
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`proxyProtocol`* __boolean__ | Enables/disbles use of proxy protocol in the load balancer + |  | 
-| *`crossZoneLoadBalancingEnabled`* __boolean__ | Enables/disables cross zone load balancing + |  | 
-| *`eipAllocations`* __string array__ | The list of optional Elastic IPs allocations + |  | 
-| *`loadBalancerName`* __string__ | Optionally specify the load balancer name + |  | 
-| *`deletionProtection`* __boolean__ | Deletion protection setting + |  | 
+| *`proxyProtocol`* __boolean__ | Enables/disbles use of proxy protocol in the load balancer + |  | Optional: \{} +
+
+| *`crossZoneLoadBalancingEnabled`* __boolean__ | Enables/disables cross zone load balancing + |  | Optional: \{} +
+
+| *`eipAllocations`* __string array__ | The list of optional Elastic IPs allocations + |  | Optional: \{} +
+
+| *`loadBalancerName`* __string__ | Optionally specify the load balancer name + |  | Optional: \{} +
+
+| *`deletionProtection`* __boolean__ | Deletion protection setting + |  | Optional: \{} +
+
 |===
 
 
@@ -1365,11 +1545,13 @@ PodDisruptionBudgetSpec defines the PDB for the component
 | *`minAvailable`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#intorstring-intstr-util[$$IntOrString$$]__ | An eviction is allowed if at least "minAvailable" pods selected by +
 "selector" will still be available after the eviction, i.e. even in the +
 absence of the evicted pod.  So for example you can prevent all voluntary +
-evictions by specifying "100%". + |  | 
+evictions by specifying "100%". + |  | Optional: \{} +
+
 | *`maxUnavailable`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#intorstring-intstr-util[$$IntOrString$$]__ | An eviction is allowed if at most "maxUnavailable" pods selected by +
 "selector" are unavailable after the eviction, i.e. even in absence of +
 the evicted pod. For example, one can prevent all voluntary evictions +
-by specifying 0. This is a mutually exclusive setting with "minAvailable". + |  | 
+by specifying 0. This is a mutually exclusive setting with "minAvailable". + |  | Optional: \{} +
+
 |===
 
 
@@ -1403,11 +1585,16 @@ ProbeSpec specifies configuration for a probe
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`initialDelaySeconds`* __integer__ | Number of seconds after the container has started before liveness probes are initiated + |  | 
-| *`timeoutSeconds`* __integer__ | Number of seconds after which the probe times out + |  | 
-| *`periodSeconds`* __integer__ | How often (in seconds) to perform the probe + |  | 
-| *`successThreshold`* __integer__ | Minimum consecutive successes for the probe to be considered successful after having failed + |  | 
-| *`failureThreshold`* __integer__ | Minimum consecutive failures for the probe to be considered failed after having succeeded + |  | 
+| *`initialDelaySeconds`* __integer__ | Number of seconds after the container has started before liveness probes are initiated + |  | Optional: \{} +
+
+| *`timeoutSeconds`* __integer__ | Number of seconds after which the probe times out + |  | Optional: \{} +
+
+| *`periodSeconds`* __integer__ | How often (in seconds) to perform the probe + |  | Optional: \{} +
+
+| *`successThreshold`* __integer__ | Minimum consecutive successes for the probe to be considered successful after having failed + |  | Optional: \{} +
+
+| *`failureThreshold`* __integer__ | Minimum consecutive failures for the probe to be considered failed after having succeeded + |  | Optional: \{} +
+
 |===
 
 
@@ -1439,8 +1626,10 @@ ProbeSpec specifies configuration for a probe
 should be merged with the defaults or replace them entirely. Allowed values +
 are "Merge" or "Replace". "Replace" strategy should be used to enable 2 strategies +
 at the same time for a single endpoint. + |  | Enum: [Merge Replace] +
+Optional: \{} +
 
-| *`endpoints`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategy[$$PublishingStrategy$$] array__ | Endpoints holds the list of publishing strategies for each workload endpoint. + |  | 
+| *`endpoints`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategy[$$PublishingStrategy$$] array__ | Endpoints holds the list of publishing strategies for each workload endpoint. + |  | Optional: \{} +
+
 |===
 
 
@@ -1480,11 +1669,14 @@ _Underlying type:_ _string_
 | *`strategy`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-strategy[$$Strategy$$]__ | Strategy defines the type of publishing strategy + |  | Enum: [Simple Marin3rSidecar] +
 
 | *`name`* __string__ | EndpointName defines the endpoint affected by this publishing strategy + |  | 
-| *`simple`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-simple[$$Simple$$]__ | Simple holds configuration for the Simple publishing strategy + |  | 
-| *`marin3rSidecar`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-marin3rsidecarspec[$$Marin3rSidecarSpec$$]__ | Marin3rSidecar holds configuration for the Marin3rSidecar publishing strategy + |  | 
+| *`simple`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-simple[$$Simple$$]__ | Simple holds configuration for the Simple publishing strategy + |  | Optional: \{} +
+
+| *`marin3rSidecar`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-marin3rsidecarspec[$$Marin3rSidecarSpec$$]__ | Marin3rSidecar holds configuration for the Marin3rSidecar publishing strategy + |  | Optional: \{} +
+
 | *`create`* __boolean__ | Create explicitly tells the controller that this is a new endpoint that +
 should be added. Default is false, causing the controller to error when seeing +
-an unknown endpoint. + |  | 
+an unknown endpoint. + |  | Optional: \{} +
+
 |===
 
 
@@ -1505,14 +1697,22 @@ QueSpec is the configuration for Zync que
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | 
-| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | 
-| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | 
-| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
+| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | Optional: \{} +
+
+| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | Optional: \{} +
+
+| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | Optional: \{} +
+
+| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | Optional: \{} +
+
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
 |===
 
 
@@ -1536,7 +1736,8 @@ http connection manager
 | Field | Description | Default | Validation
 | *`domain`* __string__ | The rate limit domain + |  | 
 | *`failureModeDeny`* __boolean__ | Whether to allow requests or not if the rate limit service +
-is unavailable + | false | 
+is unavailable + | false | Optional: \{} +
+
 | *`timeout`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#duration-v1-meta[$$Duration$$]__ | Max time to wait for a response from the rate limit service + |  | Format: duration +
 
 | *`rateLimitCluster`* __string__ | Location of the rate limit service. Must point to one of the +
@@ -1566,7 +1767,8 @@ Red Hat Customer Portal
 | Field | Description | Default | Validation
 | *`clientID`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | Client ID + |  | 
 | *`clientSecret`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | Client secret + |  | 
-| *`realm`* __string__ | Realm + |  | 
+| *`realm`* __string__ | Realm + |  | Optional: \{} +
+
 |===
 
 
@@ -1588,9 +1790,12 @@ Red Hat Customer Portal
 |===
 | Field | Description | Default | Validation
 | *`role`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-internal-pkg-redis-client-role[$$Role$$]__ |  |  | 
-| *`address`* __string__ |  |  | 
-| *`config`* __object (keys:string, values:string)__ |  |  | 
-| *`info`* __object (keys:string, values:string)__ |  |  | 
+| *`address`* __string__ |  |  | Optional: \{} +
+
+| *`config`* __object (keys:string, values:string)__ |  |  | Optional: \{} +
+
+| *`info`* __object (keys:string, values:string)__ |  |  | Optional: \{} +
+
 |===
 
 
@@ -1634,8 +1839,10 @@ RedisShard is the Schema for the redisshards API
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`master`* __object (keys:string, values:string)__ | Master is the node that acts as master role in the redis shard + |  | 
-| *`slaves`* __object (keys:string, values:string)__ | Slaves are the nodes that act as master role in the redis shard + |  | 
+| *`master`* __object (keys:string, values:string)__ | Master is the node that acts as master role in the redis shard + |  | Optional: \{} +
+
+| *`slaves`* __object (keys:string, values:string)__ | Slaves are the nodes that act as master role in the redis shard + |  | Optional: \{} +
+
 |===
 
 
@@ -1656,11 +1863,15 @@ RedisShardSpec defines the desired state of RedisShard
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | 
+| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | Optional: \{} +
+
 | *`masterIndex`* __integer__ | MasterIndex is the StatefulSet Pod index of the redis server +
-with the master role. The other Pods are slaves of the master one. + |  | 
-| *`slaveCount`* __integer__ | SlaveCount is the number of redis slaves + |  | 
-| *`command`* __string__ | Command overrides the redis container command + |  | 
+with the master role. The other Pods are slaves of the master one. + |  | Optional: \{} +
+
+| *`slaveCount`* __integer__ | SlaveCount is the number of redis slaves + |  | Optional: \{} +
+
+| *`command`* __string__ | Command overrides the redis container command + |  | Optional: \{} +
+
 |===
 
 
@@ -1681,9 +1892,12 @@ RedisShardStatus defines the observed state of RedisShard
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`health`* __string__ | Health is the overall health of the custom resource + |  | 
-| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | 
-| *`shardNodes`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-redisshardnodes[$$RedisShardNodes$$]__ | ShardNodes describes the nodes in the redis shard + |  | 
+| *`health`* __string__ | Health is the overall health of the custom resource + |  | Optional: \{} +
+
+| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | Optional: \{} +
+
+| *`shardNodes`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-redisshardnodes[$$RedisShardNodes$$]__ | ShardNodes describes the nodes in the redis shard + |  | Optional: \{} +
+
 |===
 
 
@@ -1746,12 +1960,11 @@ ResourceRequirementsSpec defines the resource requirements for the component
 | *`claims`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#resourceclaim-v1-core[$$ResourceClaim$$] array__ | Claims lists the names of resources, defined in spec.resourceClaims, +
 that are used by this container. +
 
-
 This is an alpha field and requires enabling the +
 DynamicResourceAllocation feature gate. +
 
+This field is immutable. + |  | Optional: \{} +
 
-This field is immutable. + |  | 
 |===
 
 
@@ -1782,7 +1995,8 @@ This field is immutable. + |  |
 | *`credentialsSecretRef`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#localobjectreference-v1-core[$$LocalObjectReference$$]__ | Reference to a Secret tha contains credentials to access S3 API. The credentials +
 must have the following permissions: s3:GetObject, s3:PutObject, and s3:ListBucket, +
 s3:ListObjects, s3:PutObjectTagging. + |  | 
-| *`serviceEndpoint`* __string__ | Optionally use a custom s3 service endpoint. Useful for testing with Minio. + |  | 
+| *`serviceEndpoint`* __string__ | Optionally use a custom s3 service endpoint. Useful for testing with Minio. + |  | Optional: \{} +
+
 |===
 
 
@@ -1809,8 +2023,10 @@ SMTPSpec has options to configure system's SMTP
 | *`port`* __integer__ | Port + |  | 
 | *`authProtocol`* __string__ | Authentication protocol + |  | 
 | *`opensslVerifyMode`* __string__ | OpenSSL verify mode + |  | 
-| *`starttls`* __boolean__ | Enable/disable STARTTLS + |  | 
-| *`starttlsAuto`* __boolean__ | Enable/disable auto STARTTLS + |  | 
+| *`starttls`* __boolean__ | Enable/disable STARTTLS + |  | Optional: \{} +
+
+| *`starttlsAuto`* __boolean__ | Enable/disable auto STARTTLS + |  | Optional: \{} +
+
 |===
 
 
@@ -1833,8 +2049,10 @@ SMTPSpec has options to configure system's SMTP
 | Field | Description | Default | Validation
 | *`user`* __string__ | SSH user + |  | 
 | *`privateKeySecretRef`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#localobjectreference-v1-core[$$LocalObjectReference$$]__ | Reference to a Secret that contains the SSH private key + |  | 
-| *`port`* __integer__ | SSH port (default is 22) + |  | 
-| *`sudo`* __boolean__ | Use sudo to execute commands against the remote host + |  | 
+| *`port`* __integer__ | SSH port (default is 22) + |  | Optional: \{} +
+
+| *`sudo`* __boolean__ | Use sudo to execute commands against the remote host + |  | Optional: \{} +
+
 |===
 
 
@@ -1855,9 +2073,12 @@ SMTPSpec has options to configure system's SMTP
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`host`* __string__ | Defines the address host + |  | 
-| *`port`* __integer__ | Defines the address port + |  | 
-| *`batchSize`* __integer__ | Defines the batch size + |  | 
+| *`host`* __string__ | Defines the address host + |  | Optional: \{} +
+
+| *`port`* __integer__ | Defines the address port + |  | Optional: \{} +
+
+| *`batchSize`* __integer__ | Defines the batch size + |  | Optional: \{} +
+
 |===
 
 
@@ -1878,11 +2099,16 @@ SearchdConfig has configuration options for System's searchd
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`serviceName`* __string__ | Allows setting the service name for Searchd + |  | 
-| *`port`* __integer__ | The TCP port Searchd will run its daemon on + |  | 
-| *`databasePath`* __string__ | Searchd database path + |  | 
-| *`databaseStorageSize`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#quantity-resource-api[$$Quantity$$]__ | Searchd database storage size + |  | 
-| *`databaseStorageClass`* __string__ | Searchd database storage type + |  | 
+| *`serviceName`* __string__ | Allows setting the service name for Searchd + |  | Optional: \{} +
+
+| *`port`* __integer__ | The TCP port Searchd will run its daemon on + |  | Optional: \{} +
+
+| *`databasePath`* __string__ | Searchd database path + |  | Optional: \{} +
+
+| *`databaseStorageSize`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#quantity-resource-api[$$Quantity$$]__ | Searchd database storage size + |  | Optional: \{} +
+
+| *`databaseStorageClass`* __string__ | Searchd database storage type + |  | Optional: \{} +
+
 |===
 
 
@@ -1916,10 +2142,13 @@ SecretReference is a reference to a secret stored in some secrets engine
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`fromVault`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-vaultsecretreference[$$VaultSecretReference$$]__ | FromVault is a reference to a secret key/value stored in a Hashicorp Vault + |  | 
-| *`override`* __string__ | Override allows to directly specify a string value. + |  | 
+| *`fromVault`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-vaultsecretreference[$$VaultSecretReference$$]__ | FromVault is a reference to a secret key/value stored in a Hashicorp Vault + |  | Optional: \{} +
+
+| *`override`* __string__ | Override allows to directly specify a string value. + |  | Optional: \{} +
+
 | *`fromSeed`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-seedsecretreference[$$SeedSecretReference$$]__ | FromSeed will try to retrieve the secret value from +
-the default seed Secret. + |  | 
+the default seed Secret. + |  | Optional: \{} +
+
 |===
 
 
@@ -2005,17 +2234,22 @@ SentinelConfig defines configuration options for the component
 |===
 | Field | Description | Default | Validation
 | *`monitoredShards`* __object (keys:string, values:string array)__ | Monitored shards indicates the redis servers that form +
-part of each shard monitored by sentinel + |  | 
+part of each shard monitored by sentinel + |  | Optional: \{} +
+
 | *`clusterTopology`* __object (keys:string, values:object)__ | ClusterTopology indicates the redis servers that form +
-part of each shard monitored by sentinel + |  | 
+part of each shard monitored by sentinel + |  | Optional: \{} +
+
 | *`storageClass`* __string__ | StorageClass is the storage class to be used for +
 the persistent sentinel config file where the shards +
-state is stored + |  | 
+state is stored + |  | Optional: \{} +
+
 | *`storageSize`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#quantity-resource-api[$$Quantity$$]__ | StorageSize is the storage size to  provision for +
 the persistent sentinel config file where the shards +
-state is stored + |  | 
+state is stored + |  | Optional: \{} +
+
 | *`metricsRefreshInterval`* __xref:{anchor_prefix}-time-duration[$$Duration$$]__ | MetricsRefreshInterval determines the refresh interval for gahtering +
-metrics from sentinel + |  | 
+metrics from sentinel + |  | Optional: \{} +
+
 |===
 
 
@@ -2036,15 +2270,24 @@ SentinelSpec defines the desired state of Sentinel
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | 
-| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | 
-| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | 
-| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | 
-| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
+| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | Optional: \{} +
+
+| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | Optional: \{} +
+
+| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | Optional: \{} +
+
+| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | Optional: \{} +
+
+| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | Optional: \{} +
+
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
 | *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-sentinelconfig[$$SentinelConfig$$]__ | Config configures the sentinel process + |  | 
 |===
 
@@ -2066,11 +2309,15 @@ SentinelStatus defines the observed state of Sentinel
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`health`* __string__ | Health is the overall health of the custom resource + |  | 
-| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | 
-| *`sentinels`* __string array__ | Addresses of the sentinel instances currently running + |  | 
+| *`health`* __string__ | Health is the overall health of the custom resource + |  | Optional: \{} +
+
+| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | Optional: \{} +
+
+| *`sentinels`* __string array__ | Addresses of the sentinel instances currently running + |  | Optional: \{} +
+
 | *`monitoredShards`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-monitoredshards[$$MonitoredShards$$]__ | MonitoredShards is the list of shards that the Sentinel +
-resource is currently monitoring + |  | 
+resource is currently monitoring + |  | Optional: \{} +
+
 |===
 
 
@@ -2135,10 +2382,14 @@ ShardedRedisBackupSpec defines the desired state of ShardedRedisBackup
 | *`dbFile`* __string__ | Name of the dbfile in the redis instances + |  | 
 | *`sshOptions`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-sshoptions[$$SSHOptions$$]__ | SSH connection options + |  | 
 | *`s3Options`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-s3options[$$S3Options$$]__ | S3 storage options + |  | 
-| *`timeout`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#duration-v1-meta[$$Duration$$]__ | Max allowed time for a backup to complete + |  | 
-| *`historyLimit`* __integer__ | Max number of backup history to keep + |  | 
-| *`pollInterval`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#duration-v1-meta[$$Duration$$]__ | How frequently redis is polled for the BGSave status + |  | 
-| *`pause`* __boolean__ | If true, backup execution is stopped + |  | 
+| *`timeout`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#duration-v1-meta[$$Duration$$]__ | Max allowed time for a backup to complete + |  | Optional: \{} +
+
+| *`historyLimit`* __integer__ | Max number of backup history to keep + |  | Optional: \{} +
+
+| *`pollInterval`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#duration-v1-meta[$$Duration$$]__ | How frequently redis is polled for the BGSave status + |  | Optional: \{} +
+
+| *`pause`* __boolean__ | If true, backup execution is stopped + |  | Optional: \{} +
+
 |===
 
 
@@ -2221,8 +2472,10 @@ SidekiqConfig configures app behavior for System Sidekiq
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`queues`* __string array__ | List of queues to be consumed by sidekiq. Format: queue[,Priority] + |  | 
-| *`maxThreads`* __integer__ | Number of rails max threads per sidekiq pod + |  | 
+| *`queues`* __string array__ | List of queues to be consumed by sidekiq. Format: queue[,Priority] + |  | Optional: \{} +
+
+| *`maxThreads`* __integer__ | Number of rails max threads per sidekiq pod + |  | Optional: \{} +
+
 |===
 
 
@@ -2246,17 +2499,22 @@ SidekiqConfig configures app behavior for System Sidekiq
 | Field | Description | Default | Validation
 | *`serviceType`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-servicetype[$$ServiceType$$]__ | ServiceType defines the type of k8s Service to use for exposing +
 the service to its consumers + |  | Enum: [ClusterIP ELB NLB] +
+Optional: \{} +
 
 | *`externalDnsHostnames`* __string array__ | ExternalDnsHostnames defines the hostnames that ExternalDNS +
 should configure records for external consumners to reach the service +
 Only works with Services of type NLB/ELB + |  | 
 | *`serviceName`* __string__ | ServiceNameOverride allows the user to override the generated +
-Service name + |  | 
+Service name + |  | Optional: \{} +
+
 | *`servicePorts`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#serviceport-v1-core[$$ServicePort$$] array__ | ServicePortsOverride allows the user to override the ports +
 of a Service. It's a replace operation, so specify all the +
-required ports. + |  | 
-| *`elasticLoadBalancerConfig`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-elasticloadbalancerspec[$$ElasticLoadBalancerSpec$$]__ | Classic LB configuration + |  | 
-| *`networkLoadBalancerConfig`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-networkloadbalancerspec[$$NetworkLoadBalancerSpec$$]__ | NLB configuration + |  | 
+required ports. + |  | Optional: \{} +
+
+| *`elasticLoadBalancerConfig`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-elasticloadbalancerspec[$$ElasticLoadBalancerSpec$$]__ | Classic LB configuration + |  | Optional: \{} +
+
+| *`networkLoadBalancerConfig`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-networkloadbalancerspec[$$NetworkLoadBalancerSpec$$]__ | NLB configuration + |  | Optional: \{} +
+
 |===
 
 
@@ -2340,19 +2598,31 @@ SystemAppSpec configures the App component of System
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`deploymentStrategy`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-deploymentstrategyspec[$$DeploymentStrategySpec$$]__ | The deployment strategy to use to replace existing pods with new ones. + |  | 
-| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | 
-| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | 
-| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | 
-| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
-| *`terminationGracePeriodSeconds`* __integer__ | Configures the TerminationGracePeriodSeconds + |  | 
+| *`deploymentStrategy`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-deploymentstrategyspec[$$DeploymentStrategySpec$$]__ | The deployment strategy to use to replace existing pods with new ones. + |  | Optional: \{} +
+
+| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | Optional: \{} +
+
+| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | Optional: \{} +
+
+| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | Optional: \{} +
+
+| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | Optional: \{} +
+
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
+| *`terminationGracePeriodSeconds`* __integer__ | Configures the TerminationGracePeriodSeconds + |  | Optional: \{} +
+
 | *`canary`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-canary[$$Canary$$]__ | Canary defines spec changes for the canary Deployment. If +
-left unset the canary Deployment wil not be created. + |  | 
-| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | 
+left unset the canary Deployment wil not be created. + |  | Optional: \{} +
+
+| *`publishingStrategies`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-publishingstrategies[$$PublishingStrategies$$]__ | Describes how the services provided by this workload are exposed to its consumers + |  | Optional: \{} +
+
 |===
 
 
@@ -2398,26 +2668,37 @@ SystemConfig holds configuration for SystemApp component
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`rails`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemrailsspec[$$SystemRailsSpec$$]__ | Rails configuration options for system components + |  | 
-| *`sandboxProxyOpensslVerifyMode`* __string__ | OpenSSL verification mode for sandbox proxy + |  | 
-| *`forceSSL`* __boolean__ | Enable (true) or disable (false) enforcing SSL + |  | 
-| *`sslCertsDir`* __string__ | SSL certificates path + |  | 
-| *`searchServer`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-searchserverspec[$$SearchServerSpec$$]__ | Search service options + |  | 
-| *`threescaleProviderPlan`* __string__ | 3scale provider plan + |  | 
-| *`threescaleSuperdomain`* __string__ | 3scale superdomain + |  | 
-| *`configFilesSecret`* __string__ | Secret containging system configuration files to be mounted in the pods + |  | 
-| *`externalSecret`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-externalsecret[$$ExternalSecret$$]__ | External Secret common configuration + |  | 
+| *`rails`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemrailsspec[$$SystemRailsSpec$$]__ | Rails configuration options for system components + |  | Optional: \{} +
+
+| *`sandboxProxyOpensslVerifyMode`* __string__ | OpenSSL verification mode for sandbox proxy + |  | Optional: \{} +
+
+| *`forceSSL`* __boolean__ | Enable (true) or disable (false) enforcing SSL + |  | Optional: \{} +
+
+| *`sslCertsDir`* __string__ | SSL certificates path + |  | Optional: \{} +
+
+| *`searchServer`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-searchserverspec[$$SearchServerSpec$$]__ | Search service options + |  | Optional: \{} +
+
+| *`threescaleProviderPlan`* __string__ | 3scale provider plan + |  | Optional: \{} +
+
+| *`threescaleSuperdomain`* __string__ | 3scale superdomain + |  | Optional: \{} +
+
+| *`configFilesSecret`* __string__ | Secret containging system configuration files to be mounted in the pods + |  | Optional: \{} +
+
+| *`externalSecret`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-externalsecret[$$ExternalSecret$$]__ | External Secret common configuration + |  | Optional: \{} +
+
 | *`databaseDSN`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | DSN of system's main database + |  | 
 | *`eventsSharedSecret`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | EventsSharedSecret is a password that protects System's event +
 hooks endpoint. + |  | 
 | *`recaptcha`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemrecaptchaspec[$$SystemRecaptchaSpec$$]__ | Holds recaptcha configuration options + |  | 
 | *`secretKeyBase`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | SecretKeyBase: https://api.rubyonrails.org/classes/Rails/Application.html#method-i-secret_key_base +
 You can generate one random key using 'bundle exec rake secret' + |  | 
-| *`accessCode`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | AccessCode to protect admin urls + |  | 
+| *`accessCode`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | AccessCode to protect admin urls + |  | Optional: \{} +
+
 | *`segment`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-segmentspec[$$SegmentSpec$$]__ | Options for Segment integration + |  | 
 | *`github`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-githubspec[$$GithubSpec$$]__ | Options for Github integration + |  | 
 | *`redhatCustomerPortal`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-redhatcustomerportalspec[$$RedHatCustomerPortalSpec$$]__ | Options for configuring RH Customer Portal integration + |  | 
-| *`bugsnag`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-bugsnagspec[$$BugsnagSpec$$]__ | Options for configuring Bugsnag integration + |  | 
+| *`bugsnag`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-bugsnagspec[$$BugsnagSpec$$]__ | Options for configuring Bugsnag integration + |  | Optional: \{} +
+
 | *`databaseSecret`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | DatabaseSecret is a site key stored off-database for improved more secure password hashing +
 See https://github.com/3scale/porta/blob/ae498814cef3d856613f60d29330882fa870271d/config/initializers/site_keys.rb#L2-L19 + |  | 
 | *`memcachedServers`* __string__ | Memcached servers + |  | 
@@ -2427,7 +2708,8 @@ See https://github.com/3scale/porta/blob/ae498814cef3d856613f60d29330882fa870271
 | *`zync`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemzyncspec[$$SystemZyncSpec$$]__ | Zync has configuration options for system to contact zync + |  | 
 | *`backend`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systembackendspec[$$SystemBackendSpec$$]__ | Backend has configuration options for system to contact backend + |  | 
 | *`assets`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-assetsspec[$$AssetsSpec$$]__ | Assets has configuration to access assets in AWS s3 + |  | 
-| *`apicast`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemapicastendpointsspec[$$SystemApicastEndpointsSpec$$]__ | Apicast can be used to pass down apicast endpoints configuration + |  | 
+| *`apicast`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemapicastendpointsspec[$$SystemApicastEndpointsSpec$$]__ | Apicast can be used to pass down apicast endpoints configuration + |  | Optional: \{} +
+
 |===
 
 
@@ -2449,10 +2731,14 @@ SystemRailsConsoleSpec configures the App component of System
 |===
 | Field | Description | Default | Validation
 | *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the Console component. +
-Defaults to system image if not defined. + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
+Defaults to system image if not defined. + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
 |===
 
 
@@ -2473,9 +2759,12 @@ SystemRailsSpec configures rails for system components
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`console`* __boolean__ | Rails Console + |  | 
-| *`environment`* __string__ | Rails environment + |  | 
+| *`console`* __boolean__ | Rails Console + |  | Optional: \{} +
+
+| *`environment`* __string__ | Rails environment + |  | Optional: \{} +
+
 | *`logLevel`* __string__ | Rails log level (debug, info, warn, error, fatal or unknown) + |  | Enum: [debug info warn error fatal unknown] +
+Optional: \{} +
 
 |===
 
@@ -2519,16 +2808,25 @@ SystemSearchdSpec configures the App component of System
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`enabled`* __boolean__ | Deploy searchd instance + |  | 
+| *`enabled`* __boolean__ | Deploy searchd instance + |  | Optional: \{} +
+
 | *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the Searchd component. +
-Defaults to system image if not defined. + |  | 
-| *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-searchdconfig[$$SearchdConfig$$]__ | Configuration options for System's Searchd + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the Searchd component + |  | 
-| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the Searchd component + |  | 
-| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the Searchd component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the Searchd pod + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the Searchd pod's tolerations. + |  | 
-| *`terminationGracePeriodSeconds`* __integer__ | Configures the TerminationGracePeriodSeconds for Searchd + |  | 
+Defaults to system image if not defined. + |  | Optional: \{} +
+
+| *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-searchdconfig[$$SearchdConfig$$]__ | Configuration options for System's Searchd + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the Searchd component + |  | Optional: \{} +
+
+| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the Searchd component + |  | Optional: \{} +
+
+| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the Searchd component + |  | Optional: \{} +
+
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the Searchd pod + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the Searchd pod's tolerations. + |  | Optional: \{} +
+
+| *`terminationGracePeriodSeconds`* __integer__ | Configures the TerminationGracePeriodSeconds for Searchd + |  | Optional: \{} +
+
 |===
 
 
@@ -2549,19 +2847,31 @@ SystemSidekiqSpec configures the Sidekiq component of System
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`deploymentStrategy`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-deploymentstrategyspec[$$DeploymentStrategySpec$$]__ | The deployment strategy to use to replace existing pods with new ones. + |  | 
-| *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-sidekiqconfig[$$SidekiqConfig$$]__ | Sidekiq specific configuration options for the component element + |  | 
-| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | 
-| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | 
-| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | 
-| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
+| *`deploymentStrategy`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-deploymentstrategyspec[$$DeploymentStrategySpec$$]__ | The deployment strategy to use to replace existing pods with new ones. + |  | Optional: \{} +
+
+| *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-sidekiqconfig[$$SidekiqConfig$$]__ | Sidekiq specific configuration options for the component element + |  | Optional: \{} +
+
+| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | Optional: \{} +
+
+| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | Optional: \{} +
+
+| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | Optional: \{} +
+
+| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | Optional: \{} +
+
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
 | *`canary`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-canary[$$Canary$$]__ | Canary defines spec changes for the canary Deployment. If +
-left unset the canary Deployment wil not be created. + |  | 
-| *`terminationGracePeriodSeconds`* __integer__ | Configures the TerminationGracePeriodSeconds + |  | 
+left unset the canary Deployment wil not be created. + |  | Optional: \{} +
+
+| *`terminationGracePeriodSeconds`* __integer__ | Configures the TerminationGracePeriodSeconds + |  | Optional: \{} +
+
 |===
 
 
@@ -2583,16 +2893,26 @@ SystemSpec defines the desired state of System
 |===
 | Field | Description | Default | Validation
 | *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemconfig[$$SystemConfig$$]__ | Application specific configuration options for System components + |  | 
-| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | 
-| *`app`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemappspec[$$SystemAppSpec$$]__ | Application specific configuration options + |  | 
-| *`sidekiqDefault`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemsidekiqspec[$$SystemSidekiqSpec$$]__ | Sidekiq Default specific configuration options + |  | 
-| *`sidekiqBilling`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemsidekiqspec[$$SystemSidekiqSpec$$]__ | Sidekiq Billing specific configuration options + |  | 
-| *`sidekiqLow`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemsidekiqspec[$$SystemSidekiqSpec$$]__ | Sidekiq Low specific configuration options + |  | 
-| *`searchd`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemsearchdspec[$$SystemSearchdSpec$$]__ | Searchd specific configuration options + |  | 
-| *`console`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemrailsconsolespec[$$SystemRailsConsoleSpec$$]__ | Console specific configuration options + |  | 
-| *`tasks`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemtektontaskspec[$$SystemTektonTaskSpec$$] array__ | Configures the Tekton Tasks for the component + |  | 
-| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | 
-| *`twemproxy`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-twemproxyspec[$$TwemproxySpec$$]__ | Configures twemproxy + |  | 
+| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | Optional: \{} +
+
+| *`app`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemappspec[$$SystemAppSpec$$]__ | Application specific configuration options + |  | Optional: \{} +
+
+| *`sidekiqDefault`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemsidekiqspec[$$SystemSidekiqSpec$$]__ | Sidekiq Default specific configuration options + |  | Optional: \{} +
+
+| *`sidekiqBilling`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemsidekiqspec[$$SystemSidekiqSpec$$]__ | Sidekiq Billing specific configuration options + |  | Optional: \{} +
+
+| *`sidekiqLow`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemsidekiqspec[$$SystemSidekiqSpec$$]__ | Sidekiq Low specific configuration options + |  | Optional: \{} +
+
+| *`searchd`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemsearchdspec[$$SystemSearchdSpec$$]__ | Searchd specific configuration options + |  | Optional: \{} +
+
+| *`console`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemrailsconsolespec[$$SystemRailsConsoleSpec$$]__ | Console specific configuration options + |  | Optional: \{} +
+
+| *`tasks`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemtektontaskspec[$$SystemTektonTaskSpec$$] array__ | Configures the Tekton Tasks for the component + |  | Optional: \{} +
+
+| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | Optional: \{} +
+
+| *`twemproxy`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-twemproxyspec[$$TwemproxySpec$$]__ | Configures twemproxy + |  | Optional: \{} +
+
 |===
 
 
@@ -2613,8 +2933,10 @@ SystemStatus defines the observed state of System
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`health`* __string__ | Health is the overall health of the custom resource + |  | 
-| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | 
+| *`health`* __string__ | Health is the overall health of the custom resource + |  | Optional: \{} +
+
+| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | Optional: \{} +
+
 |===
 
 
@@ -2636,11 +2958,16 @@ SystemTektonTaskConfig configures app behavior for System SystemTektonTask
 |===
 | Field | Description | Default | Validation
 | *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the Console component. +
-Defaults to system image if not defined. + |  | 
-| *`command`* __string array__ | List of commands to be consumed by the task. + |  | 
-| *`args`* __string array__ | List of args to be consumed by the task. + |  | 
-| *`extraEnv`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#envvar-v1-core[$$EnvVar$$] array__ | List of extra evironment variables to be consumed by the task. + |  | 
-| *`timeout`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#duration-v1-meta[$$Duration$$]__ | Timeout for the Tekton task + |  | 
+Defaults to system image if not defined. + |  | Optional: \{} +
+
+| *`command`* __string array__ | List of commands to be consumed by the task. + |  | Optional: \{} +
+
+| *`args`* __string array__ | List of args to be consumed by the task. + |  | Optional: \{} +
+
+| *`extraEnv`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#envvar-v1-core[$$EnvVar$$] array__ | List of extra evironment variables to be consumed by the task. + |  | Optional: \{} +
+
+| *`timeout`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#duration-v1-meta[$$Duration$$]__ | Timeout for the Tekton task + |  | Optional: \{} +
+
 |===
 
 
@@ -2661,14 +2988,22 @@ SystemTektonTaskSpec configures the Sidekiq component of System
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`enabled`* __boolean__ | Deploy task instance + |  | 
-| *`name`* __string__ | Name for the Tekton task and pipeline + |  | 
-| *`description`* __string__ | Description for the Tekton task and pipeline + |  | 
-| *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemtektontaskconfig[$$SystemTektonTaskConfig$$]__ | System Tekton Task specific configuration options for the component element + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Pod Disruption Budget for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
-| *`terminationGracePeriodSeconds`* __integer__ | Configures the TerminationGracePeriodSeconds + |  | 
+| *`enabled`* __boolean__ | Deploy task instance + |  | Optional: \{} +
+
+| *`name`* __string__ | Name for the Tekton task and pipeline + |  | Optional: \{} +
+
+| *`description`* __string__ | Description for the Tekton task and pipeline + |  | Optional: \{} +
+
+| *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-systemtektontaskconfig[$$SystemTektonTaskConfig$$]__ | System Tekton Task specific configuration options for the component element + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Pod Disruption Budget for the component + |  | Optional: \{} +
+
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
+| *`terminationGracePeriodSeconds`* __integer__ | Configures the TerminationGracePeriodSeconds + |  | Optional: \{} +
+
 |===
 
 
@@ -2773,7 +3108,8 @@ TwemproxyConfigSpec defines the desired state of TwemproxyConfig
 |===
 | Field | Description | Default | Validation
 | *`sentinelURIs`* __string array__ | SentinelURI is the redis URI of sentinel. If not set, the controller +
-will try to autodiscover Sentinel within the namespace. + |  | 
+will try to autodiscover Sentinel within the namespace. + |  | Optional: \{} +
+
 | *`serverPools`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-twemproxyserverpool[$$TwemproxyServerPool$$] array__ | ServerPools is the list of Twemproxy server pools +
 WARNING: only 1 pool is supported at this time + |  | 
 | *`reconcileServerPools`* __boolean__ | ReconcileServerPools is a flag that allows to deactivate +
@@ -2782,7 +3118,8 @@ useful in an emergency, to fix something manually. The re-sync +
 logic will still work whenever the contents of the ConfigMap +
 are changed, even if they are manually changed. +
 This switch defaults to "true". + |  | 
-| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | 
+| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | Optional: \{} +
+
 |===
 
 
@@ -2803,7 +3140,8 @@ TwemproxyConfigStatus defines the observed state of TwemproxyConfig
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`targets`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-targetserver[$$TargetServer$$])__ | The list of serves currently targeted by this TwemproxyConfig + |  | 
+| *`targets`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-targetserver[$$TargetServer$$])__ | The list of serves currently targeted by this TwemproxyConfig + |  | Optional: \{} +
+
 |===
 
 
@@ -2824,9 +3162,12 @@ TwemproxyConfigStatus defines the observed state of TwemproxyConfig
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`logLevel`* __integer__ | Set logging level to N. (default: 5, min: 0, max: 11) + |  | 
-| *`metricsAddress`* __integer__ | Set stats monitoring port to port.  (default: 22222) + |  | 
-| *`statsInterval`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#duration-v1-meta[$$Duration$$]__ | Set stats aggregation interval in msec to interval.  (default: 30s) + |  | 
+| *`logLevel`* __integer__ | Set logging level to N. (default: 5, min: 0, max: 11) + |  | Optional: \{} +
+
+| *`metricsAddress`* __integer__ | Set stats monitoring port to port.  (default: 22222) + |  | Optional: \{} +
+
+| *`statsInterval`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#duration-v1-meta[$$Duration$$]__ | Set stats aggregation interval in msec to interval.  (default: 30s) + |  | Optional: \{} +
+
 |===
 
 
@@ -2863,6 +3204,7 @@ through this option. If read-write slaves are configured but there are none +
 available, the config will fall back to masters. The masters never fall back +
 to slaves though and will just wait for sentinel triggered failovers to solve +
 the unavailability. + |  | Enum: [masters slaves-rw] +
+Optional: \{} +
 
 |===
 
@@ -2886,13 +3228,18 @@ to access a sharded redis
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | 
-| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | 
+| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | Optional: \{} +
+
+| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | Optional: \{} +
+
 | *`twemproxyConfigRef`* __string__ | TwemproxyConfigRef is a reference to a TwemproxyConfig +
 resource in the same Namespace + |  | 
-| *`options`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-twemproxyoptions[$$TwemproxyOptions$$]__ | Options + |  | 
+| *`options`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-twemproxyoptions[$$TwemproxyOptions$$]__ | Options + |  | Optional: \{} +
+
 |===
 
 
@@ -2937,8 +3284,10 @@ WorkerConfig configures app behavior for Backend Worker
 |===
 | Field | Description | Default | Validation
 | *`logFormat`* __string__ | Worker log format + |  | Enum: [test json] +
+Optional: \{} +
 
-| *`redisAsync`* __boolean__ | Enable (true) or disable (false) worker redis async mode + |  | 
+| *`redisAsync`* __boolean__ | Enable (true) or disable (false) worker redis async mode + |  | Optional: \{} +
+
 |===
 
 
@@ -2959,17 +3308,27 @@ WorkerSpec is the configuration for Backend Worker
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workerconfig[$$WorkerConfig$$]__ | Listener specific configuration options for the component element + |  | 
-| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | 
-| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | 
-| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | 
-| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
+| *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workerconfig[$$WorkerConfig$$]__ | Listener specific configuration options for the component element + |  | Optional: \{} +
+
+| *`pdb`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-poddisruptionbudgetspec[$$PodDisruptionBudgetSpec$$]__ | Pod Disruption Budget for the component + |  | Optional: \{} +
+
+| *`hpa`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-horizontalpodautoscalerspec[$$HorizontalPodAutoscalerSpec$$]__ | Horizontal Pod Autoscaler for the component + |  | Optional: \{} +
+
+| *`replicas`* __integer__ | Number of replicas (ignored if hpa is enabled) for the component + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`livenessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Liveness probe for the component + |  | Optional: \{} +
+
+| *`readinessProbe`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-probespec[$$ProbeSpec$$]__ | Readiness probe for the component + |  | Optional: \{} +
+
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
 | *`canary`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-canary[$$Canary$$]__ | Canary defines spec changes for the canary Deployment. If +
-left unset the canary Deployment wil not be created. + |  | 
+left unset the canary Deployment wil not be created. + |  | Optional: \{} +
+
 |===
 
 
@@ -3000,10 +3359,14 @@ left unset the canary Deployment wil not be created. + |  |
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`healthStatus`* __string__ | HealthStatus holds the status of the individual workload + |  | 
-| *`healthMessage`* __string__ | HealthMessage holds the message describing the health status + |  | 
-| *`deploymentStatus`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#deploymentstatus-v1-apps[$$DeploymentStatus$$]__ | DeploymentStatus is a copy of the status of the owned Deployment + |  | 
-| *`statefulsetStatus`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#statefulsetstatus-v1-apps[$$StatefulSetStatus$$]__ | StatefulSetStatus is a copy of the status of the owned Deployment + |  | 
+| *`healthStatus`* __string__ | HealthStatus holds the status of the individual workload + |  | Optional: \{} +
+
+| *`healthMessage`* __string__ | HealthMessage holds the message describing the health status + |  | Optional: \{} +
+
+| *`deploymentStatus`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#deploymentstatus-v1-apps[$$DeploymentStatus$$]__ | DeploymentStatus is a copy of the status of the owned Deployment + |  | Optional: \{} +
+
+| *`statefulsetStatus`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#statefulsetstatus-v1-apps[$$StatefulSetStatus$$]__ | StatefulSetStatus is a copy of the status of the owned Deployment + |  | Optional: \{} +
+
 |===
 
 
@@ -3047,12 +3410,15 @@ ZyncConfig configures app behavior for Zync
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`rails`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-zyncrailsspec[$$ZyncRailsSpec$$]__ | Rails configuration options for zync components + |  | 
-| *`externalSecret`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-externalsecret[$$ExternalSecret$$]__ | External Secret common configuration + |  | 
+| *`rails`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-zyncrailsspec[$$ZyncRailsSpec$$]__ | Rails configuration options for zync components + |  | Optional: \{} +
+
+| *`externalSecret`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-externalsecret[$$ExternalSecret$$]__ | External Secret common configuration + |  | Optional: \{} +
+
 | *`databaseDSN`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | A reference to the secret holding the database DSN + |  | 
 | *`secretKeyBase`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | A reference to the secret holding the secret-key-base + |  | 
 | *`zyncAuthToken`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-secretreference[$$SecretReference$$]__ | A reference to the secret holding the zync authentication token + |  | 
-| *`bugsnag`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-bugsnagspec[$$BugsnagSpec$$]__ | Options for configuring Bugsnag integration + |  | 
+| *`bugsnag`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-bugsnagspec[$$BugsnagSpec$$]__ | Options for configuring Bugsnag integration + |  | Optional: \{} +
+
 |===
 
 
@@ -3073,11 +3439,16 @@ ZyncRailsConsoleSpec configures the Console component of Zync
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`enabled`* __boolean__ | Enables or disables the Zync Console statefulset + |  | 
-| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Defaults to zync image if not defined. + |  | 
-| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | 
-| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | 
-| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | 
+| *`enabled`* __boolean__ | Enables or disables the Zync Console statefulset + |  | Optional: \{} +
+
+| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Defaults to zync image if not defined. + |  | Optional: \{} +
+
+| *`resources`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-resourcerequirementsspec[$$ResourceRequirementsSpec$$]__ | Resource requirements for the component + |  | Optional: \{} +
+
+| *`nodeAffinity`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#nodeaffinity-v1-core[$$NodeAffinity$$]__ | Describes node affinity scheduling rules for the pod. + |  | Optional: \{} +
+
+| *`tolerations`* __link:https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#toleration-v1-core[$$Toleration$$] array__ | If specified, the pod's tolerations. + |  | Optional: \{} +
+
 |===
 
 
@@ -3098,10 +3469,13 @@ ZyncRailsSpec configures rails for system components
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`environment`* __string__ | Rails environment + |  | 
-| *`logLevel`* __string__ | Rails log level (debug, info, warn, error, fatal or unknown) + |  | Enum: [debug info warn error fatal unknown] +
+| *`environment`* __string__ | Rails environment + |  | Optional: \{} +
 
-| *`maxThreads`* __integer__ | Rails max threads (only applies to api) + |  | 
+| *`logLevel`* __string__ | Rails log level (debug, info, warn, error, fatal or unknown) + |  | Enum: [debug info warn error fatal unknown] +
+Optional: \{} +
+
+| *`maxThreads`* __integer__ | Rails max threads (only applies to api) + |  | Optional: \{} +
+
 |===
 
 
@@ -3122,12 +3496,17 @@ ZyncSpec defines the desired state of Zync
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | 
+| *`image`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-imagespec[$$ImageSpec$$]__ | Image specification for the component + |  | Optional: \{} +
+
 | *`config`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-zyncconfig[$$ZyncConfig$$]__ | Application specific configuration options for the component + |  | 
-| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | 
-| *`api`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-apispec[$$APISpec$$]__ | Configures the main zync api component + |  | 
-| *`que`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-quespec[$$QueSpec$$]__ | Configures the zync que component + |  | 
-| *`console`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-zyncrailsconsolespec[$$ZyncRailsConsoleSpec$$]__ | Console specific configuration options + |  | 
+| *`grafanaDashboard`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-grafanadashboardspec[$$GrafanaDashboardSpec$$]__ | Configures the Grafana Dashboard for the component + |  | Optional: \{} +
+
+| *`api`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-apispec[$$APISpec$$]__ | Configures the main zync api component + |  | Optional: \{} +
+
+| *`que`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-quespec[$$QueSpec$$]__ | Configures the zync que component + |  | Optional: \{} +
+
+| *`console`* __xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-zyncrailsconsolespec[$$ZyncRailsConsoleSpec$$]__ | Console specific configuration options + |  | Optional: \{} +
+
 |===
 
 
@@ -3148,8 +3527,10 @@ ZyncStatus defines the observed state of Zync
 [cols="20a,50a,15a,15a", options="header"]
 |===
 | Field | Description | Default | Validation
-| *`health`* __string__ | Health is the overall health of the custom resource + |  | 
-| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | 
+| *`health`* __string__ | Health is the overall health of the custom resource + |  | Optional: \{} +
+
+| *`ownedWorkloads`* __object (keys:string, values:xref:{anchor_prefix}-github-com-3scale-sre-saas-operator-api-v1alpha1-workloadstatus[$$WorkloadStatus$$])__ | OwnedWorkloads is a map with the health statuses of individual owned workloads + |  | Optional: \{} +
+
 |===
 
 

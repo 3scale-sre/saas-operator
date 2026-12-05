@@ -1,21 +1,74 @@
 # Development
 
+## Generated source
+
+After changing dependencies, API types, controller markers or dashboard templates, run:
+
+```bash
+make update-generated
+```
+
+Commit the resulting source changes with the inputs. This is the canonical ordered
+generation command: it refreshes vendored dependencies, DeepCopy code, CRD/RBAC/webhook
+manifests, embedded dashboard assets, API reference documentation and Go formatting.
+It always uses `VERSION=0.0.0-dev` and the corresponding development `IMG`, even
+when invoked by release preparation; it does not generate release bundles or
+catalogs or substitute a reserved release identity.
+
+Generator versions are pinned in the Makefile. Embedded dashboards use
+`go-bindata v3.1.2+incompatible` with fixed mode `0644` and Unix timestamp `1`, so
+checkout timestamps and modes do not change `bindata.go`. The positive timestamp
+is required by the generator's override semantics. Asset names, bytes and real sizes
+remain available through the existing lookup/stat APIs; restored assets remain readable.
+Local development and release generation both use `make assets` and its single
+`go:generate` directive.
+
+The required generated-source PR check runs `make verify-generated`, which regenerates
+these outputs and fails if any tracked file differs from `HEAD` (including staged
+changes), or any nonignored untracked file remains. Run it from a clean checkout after
+committing inputs and generated outputs. It does not reset or stage your files.
+
+If that check fails, either run `make update-generated` locally or download the
+check's repair artifact from the Actions run. From the same PR revision, apply its
+`repair.patch`, review the changes, and commit and push them:
+
+```bash
+git apply --binary /path/to/repair.patch
+git add <changed-generated-files>
+git commit -m "Update generated source"
+git push
+```
+
+The binary patch includes generated additions and deletions. A generator failure is
+still a failing check: inspect its log and fix the input/tool error before relying
+on a possibly partial repair patch.
+
 ## Images
 
 ## Controller image
 
-The operator controller image lifecycle is managed with the `docker-build` and `docker-push`
-targets using the `IMG` and `VERSION` environment variables.
+The operator controller image can be built locally with `container-buildx`; `IMG`
+and `VERSION` override the development defaults.
 
-By default, the image is [quay.io/3scale-sre/saas-operator](https://quay.io/3scale-sre/saas-operator) and the version is the one hardcoded in the Makefile, which should be changed for release of new versions.
+The default image is `quay.io/3scale-sre/saas-operator:v0.0.0-dev`.
+The Makefile and checked-in Go version use the development-only identity `0.0.0-dev`,
+not the release version ledger. Keep that default on `main`; the shared publisher
+supplies explicit reserved release versions in separate generated source snapshots.
 
 ## Bundle image
 
-The operator bundle image lifecycle is managed with the `bundle-publish` target using the following variables:
+Run `make bundle` before `make bundle-build`: the generated `bundle/` and root
+`bundle.Dockerfile` are ignored, not checked into `main`. Generation uses source
+manifest/CRD/RBAC/scorecard templates under `config/`, with alpha channel metadata
+by default. `VERSION` selects the OLM version, `IMG` selects the operator image, and
+`BUNDLE_IMG` defaults to `quay.io/3scale-sre/saas-operator-bundle:v$(VERSION)`.
+`CATALOG_IMG` defaults to `quay.io/3scale-sre/saas-operator-catalog:v$(VERSION)`.
+The generated `catalog/` is also ignored; restore the existing graph from the protected
+`catalog` branch before catalog operations rather than initializing an empty catalog.
 
-* `VERSION`: the version of the olm release. Should always be the same as the operator version.
-* `BUNDLE_IMG`: the bundle image for the olm release. Default is `quay.io/3scaleops/go-saas-operator-catalog:$(VERSION)`.
-* `CATALOG_IMAGE`: the catalog image. Default is `quay.io/3scaleops/go-saas-operator-catalog:latest`.
+Publication is owned by the shared publisher, not a local aggregate target.
+See [Release](release.md) for the catalog branch, immutable image references,
+required checks and recovery procedure.
 
 ## Running the operator
 

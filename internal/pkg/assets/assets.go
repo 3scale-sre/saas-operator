@@ -6,7 +6,8 @@ import (
 )
 
 // Important: Run "make assets" to regenerate code after modifying/adding/removing any asset
-//go:generate go-bindata -o bindata.go -pkg $GOPACKAGE dashboards
+// Keep real sizes and readable restore modes; the generator only overrides positive timestamps.
+//go:generate go-bindata -o bindata.go -pkg $GOPACKAGE -mode 0644 -modtime 1 dashboards
 
 // SafeStringAsset Returns asset data as string
 // panic if not found or any err is detected
