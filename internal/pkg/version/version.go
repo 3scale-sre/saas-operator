@@ -1,7 +1,7 @@
 package version
 
 const (
-	version string = "v0.0.0-dev"
+	version string = "v0.26.3-alpha.7"
 )
 
 // Current returns the current marin3r operator version
