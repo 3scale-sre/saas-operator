@@ -36,7 +36,7 @@
       "channel": "stable",
       "source": "ae1a6b6e92a78bab17756accc5e6202ba7fd3d80",
       "request": "47815547503",
-      "phase": "catalog",
+      "phase": "published",
       "digests": {
         "operator": "sha256:18d47daa7ea32a7862ffb0c7aa496f52d7e3246b7aee2b40afc3abf8a5695b98",
         "bundle": "sha256:d33f510777822c839a490588f7a25700f0559d4d80aa9ea6fbdd152485d1930c",
