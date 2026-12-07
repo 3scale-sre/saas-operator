@@ -6,8 +6,10 @@
       "channel": "alpha",
       "source": "d05469b09003d53f2a4329bd577aa67fb309c9ed",
       "request": "47789462156",
-      "phase": "prepared",
-      "digests": {},
+      "phase": "operator",
+      "digests": {
+        "operator": "sha256:c7e3178cd097f6799428ba65b17be63f1baf204caea70f13a14cd83f92313f39"
+      },
       "catalog_base": "6ecd00560ca80f4feb2ad28e5b642e4ecc123b11",
       "worktree": "08086b51ef2ccbf1f1460c65e0a187cd3ed2d83b"
     }
