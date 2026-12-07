@@ -51,6 +51,7 @@ func init() {
 			},
 			IgnoreProperties: []string{
 				"metadata.annotations['deployment.kubernetes.io/revision']",
+				"spec.template.metadata.annotations['kubectl.kubernetes.io/restartedAt']",
 				"spec.template.spec.dnsPolicy",
 				"spec.template.spec.schedulerName",
 				"spec.template.spec.restartPolicy",
@@ -80,6 +81,7 @@ func init() {
 			},
 			IgnoreProperties: []string{
 				"metadata.annotations['deployment.kubernetes.io/revision']",
+				"spec.template.metadata.annotations['kubectl.kubernetes.io/restartedAt']",
 				"spec.template.spec.dnsPolicy",
 				"spec.template.spec.restartPolicy",
 				"spec.template.spec.schedulerName",
