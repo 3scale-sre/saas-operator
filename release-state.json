@@ -36,9 +36,10 @@
       "channel": "stable",
       "source": "ae1a6b6e92a78bab17756accc5e6202ba7fd3d80",
       "request": "47815547503",
-      "phase": "bundle-prepared",
+      "phase": "bundle",
       "digests": {
-        "operator": "sha256:18d47daa7ea32a7862ffb0c7aa496f52d7e3246b7aee2b40afc3abf8a5695b98"
+        "operator": "sha256:18d47daa7ea32a7862ffb0c7aa496f52d7e3246b7aee2b40afc3abf8a5695b98",
+        "bundle": "sha256:d33f510777822c839a490588f7a25700f0559d4d80aa9ea6fbdd152485d1930c"
       },
       "catalog_base": "9cf8c29ae7bcf82de6075c13df24a28752ecec54",
       "worktree": "78791b81e34b86afb61672649e28496a9f0831d4"
