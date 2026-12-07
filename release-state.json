@@ -6,7 +6,7 @@
       "channel": "alpha",
       "source": "d05469b09003d53f2a4329bd577aa67fb309c9ed",
       "request": "47789462156",
-      "phase": "catalog",
+      "phase": "published",
       "digests": {
         "operator": "sha256:c7e3178cd097f6799428ba65b17be63f1baf204caea70f13a14cd83f92313f39",
         "bundle": "sha256:8221eb142c860f0433ba3d738754a65fa9db5e36cb56d6efdb4f7b3763c7f518",
