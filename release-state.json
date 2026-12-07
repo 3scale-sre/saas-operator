@@ -36,10 +36,10 @@
       "channel": "stable",
       "source": "ae1a6b6e92a78bab17756accc5e6202ba7fd3d80",
       "request": "47815547503",
-      "phase": "reserved",
+      "phase": "prepared",
       "digests": {},
       "catalog_base": "9cf8c29ae7bcf82de6075c13df24a28752ecec54",
-      "worktree": "cf49fe5ab9ce361759500cb52c47a6da9bccd30d"
+      "worktree": "40a2335a057a9c5121435d3c124386d00ee92189"
     }
   ],
   "baseline": "0.26.3-alpha.5"
