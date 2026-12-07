@@ -31,6 +31,9 @@ entries:
     replaces: saas-operator.v0.26.3-alpha.5
   - name: saas-operator.v0.26.3-alpha.7
     replaces: saas-operator.v0.26.3-alpha.6
+  - name: saas-operator.v0.26.3
+    replaces: saas-operator.v0.26.3-alpha.7
+    skipRange: '>=0.26.3-alpha.7 <0.26.3'
 name: alpha
 package: saas-operator
 schema: olm.channel
