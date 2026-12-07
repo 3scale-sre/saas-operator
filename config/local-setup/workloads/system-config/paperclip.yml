@@ -1,2 +1,0 @@
-production:
-  storage: :s3

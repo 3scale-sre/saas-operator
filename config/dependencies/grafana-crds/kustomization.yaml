@@ -1,2 +1,0 @@
-resources:
- - https://github.com/grafana/grafana-operator/config/crd/?ref=v5.15.0
