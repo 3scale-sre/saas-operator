@@ -849,7 +849,7 @@ metadata:
     capabilities: Basic Install
     categories: Integration & Delivery
     containerImage: quay.io/3scale-sre/saas-operator
-    createdAt: "2026-12-07T16:31:43Z"
+    createdAt: "2026-12-07T16:49:57Z"
     description: |-
       The 3scale SaaS Operator creates and maintains a SaaS-ready deployment
       of the Red Hat 3scale API Management on OpenShift.
@@ -7639,7 +7639,7 @@ spec:
                   valueFrom:
                     fieldRef:
                       fieldPath: metadata.annotations['olm.targetNamespaces']
-                image: quay.io/3scale-sre/saas-operator:v0.26.4-alpha.1
+                image: quay.io/3scale-sre/saas-operator@sha256:79bbeddb7633b680cb4dcf0f367e6818282ea56a0a91f2854277d5638f54f183
                 livenessProbe:
                   httpGet:
                     path: /healthz
