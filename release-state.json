@@ -66,13 +66,13 @@
       "channel": "alpha",
       "source": "8f7fae735d4ea005d60b3fc64687869dbaa48357",
       "request": "49662324367",
-      "phase": "bundle",
+      "phase": "catalog-ready",
       "digests": {
         "operator": "sha256:c796315a8094830f5b1233142444868f452d68d3f18dfa900a8dc7e883339153",
         "bundle": "sha256:20d9b38c88ec05cdd16bec225883a4f4f831561014a6903583ae1ee9c98a14d5"
       },
       "catalog_base": "1f10820c2e536c5974ae265593f5ce6831551906",
-      "worktree": "167b79b2f1ce6f1e72316940eee6efc779ca1dbb"
+      "worktree": "54e20efffa12e8768c108632caa9926516c6f3fa"
     }
   ],
   "baseline": "0.26.3-alpha.5"
