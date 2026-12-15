@@ -14,12 +14,14 @@ jobs:
     if: >-
       github.event.pull_request.merged == true &&
       !contains(github.event.pull_request.labels.*.name, 'automated/release')
-    uses: 3scale-sre/release-workflows/.github/workflows/operator-release.yaml@ac699fb40cc4c0e0e2d0c8e88ff502624dfbbfdd
+    uses: 3scale-sre/release-workflows/.github/workflows/operator-release.yaml@ff08d873eef68de5a53b9d84483d0a5034fff7fe
     with:
-      implementation_ref: ac699fb40cc4c0e0e2d0c8e88ff502624dfbbfdd
+      implementation_ref: ff08d873eef68de5a53b9d84483d0a5034fff7fe
       package: saas-operator
       mode: alpha
     secrets:
       BUMP_TOKEN: ${{ secrets.BUMP_TOKEN }}
       REGISTRY_USER: ${{ secrets.REGISTRY_USER }}
       REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+      REGISTRY_REDHAT_USER: ${{ secrets.REGISTRY_REDHAT_USER }}
+      REGISTRY_REDHAT_PASSWORD: ${{ secrets.REGISTRY_REDHAT_PASSWORD }}
