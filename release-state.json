@@ -81,12 +81,12 @@
       "channel": "alpha",
       "source": "e4c9fef7efbe20aabbdca2e19314b15c95003def",
       "request": "49663058512",
-      "phase": "operator",
+      "phase": "bundle-prepared",
       "digests": {
         "operator": "sha256:2016fd67e2bb16f86b4e7d5dff9cdb6da2ffbd7b37a8a783773e4eddfb5fbf0b"
       },
       "catalog_base": "b7938bca04bbf60e4dcac6f8792e5889b1af1e29",
-      "worktree": "eec60ae88b28d31159cd0cfd6ef7d74e9d45a39d"
+      "worktree": "b890e67ba954796829ff5842a61d99fe8916f9be"
     }
   ],
   "baseline": "0.26.3-alpha.5"
