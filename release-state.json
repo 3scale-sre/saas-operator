@@ -96,12 +96,12 @@
       "channel": "alpha",
       "source": "2529510f5b73ad0cd364825168507baebe1d4ca4",
       "request": "49750411366",
-      "phase": "operator",
+      "phase": "bundle-prepared",
       "digests": {
         "operator": "sha256:f2679e5715bae1bca46f0bfb5c2d9747295c1e5d979bdd962a3d01df61ed149b"
       },
       "catalog_base": "80f4353be01e135e3e130eda423a20e71ff3a0e7",
-      "worktree": "120c73b949e095776865806dbf069c225ac9d2d4"
+      "worktree": "9dfc9310fa18e1e8d98e72c00cc5c86e9c0cd1a3"
     }
   ],
   "baseline": "0.26.3-alpha.5"
