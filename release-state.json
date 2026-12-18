@@ -111,9 +111,10 @@
       "channel": "alpha",
       "source": "2977176b52171819511b8a5a9bc3bad4edac092d",
       "request": "50349907830",
-      "phase": "bundle-prepared",
+      "phase": "bundle",
       "digests": {
-        "operator": "sha256:e410f137515e41ce5669bd17cc0b9fc3299b77a879801069617939693243264f"
+        "operator": "sha256:e410f137515e41ce5669bd17cc0b9fc3299b77a879801069617939693243264f",
+        "bundle": "sha256:dba375799677e1b96a24224ac36886a5052867aa7e7bd61fe9f3a18dc5da1d8b"
       },
       "catalog_base": "ec40427a85e1e332b7070310bf1ee4fd1a9a5dc6",
       "worktree": "a88f5c3083d6d7d4f9c7a580c8b4a480c6935188"
