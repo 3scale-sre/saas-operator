@@ -141,8 +141,10 @@
       "channel": "stable",
       "source": "043daa45631485b0b8ddf3c314f70636a5195c6f",
       "request": "50378440334",
-      "phase": "prepared",
-      "digests": {},
+      "phase": "operator",
+      "digests": {
+        "operator": "sha256:3c4de30023c29e802604f6d8a44aba86ee11fb28c49e5a4a6726d32446104bcd"
+      },
       "catalog_base": "9ebb1015271e40f55039227bd1a88ea00ae5f60c",
       "worktree": "877b3fba664a46412c5cd7960e9e6de3b3098ec4"
     }
