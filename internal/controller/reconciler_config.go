@@ -116,7 +116,7 @@ func init() {
 			},
 		})
 	config.SetDefaultReconcileConfigForGVK(
-		schema.FromAPIVersionAndKind("external-secrets.io/v1beta1", "ExternalSecret"),
+		schema.FromAPIVersionAndKind("external-secrets.io/v1", "ExternalSecret"),
 		config.ReconcileConfigForGVK{
 			EnsureProperties: []string{
 				"metadata.annotations",

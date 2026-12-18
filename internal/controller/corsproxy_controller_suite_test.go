@@ -5,7 +5,7 @@ import (
 	"time"
 
 	saasv1alpha1 "github.com/3scale-sre/saas-operator/api/v1alpha1"
-	externalsecretsv1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1beta1"
+	externalsecretsv1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1"
 	grafanav1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/grafana/v1beta1"
 	testutil "github.com/3scale-sre/saas-operator/test/util"
 	. "github.com/onsi/ginkgo/v2"
@@ -89,7 +89,7 @@ var _ = Describe("CORSProxy controller", func() {
 			Expect(svc.Spec.Selector["deployment"]).To(Equal("cors-proxy"))
 			Expect(svc.Spec.Selector["saas.3scale.net/traffic"]).To(Equal("cors-proxy"))
 
-			es := &externalsecretsv1beta1.ExternalSecret{}
+			es := &externalsecretsv1.ExternalSecret{}
 			By("deploying the CORSProxy System Database external secret",
 				(&testutil.ExpectedResource{
 					Name:      "cors-proxy-system-database",
@@ -140,7 +140,7 @@ var _ = Describe("CORSProxy controller", func() {
 						k8sClient, &appsv1.Deployment{}, "cors-proxy", namespace, timeout, poll)
 
 					rvs["externalsecret/cors-proxy-system-database"] = testutil.GetResourceVersion(
-						k8sClient, &externalsecretsv1beta1.ExternalSecret{}, "cors-proxy-system-database", namespace, timeout, poll)
+						k8sClient, &externalsecretsv1.ExternalSecret{}, "cors-proxy-system-database", namespace, timeout, poll)
 
 					patch := client.MergeFrom(corsproxy.DeepCopy())
 					corsproxy.Spec.HPA = &saasv1alpha1.HorizontalPodAutoscalerSpec{
@@ -180,7 +180,7 @@ var _ = Describe("CORSProxy controller", func() {
 				Expect(dep.Spec.Template.Spec.Containers[0].LivenessProbe).To(BeNil())
 				Expect(dep.Spec.Template.Spec.Containers[0].ReadinessProbe).To(BeNil())
 
-				es := &externalsecretsv1beta1.ExternalSecret{}
+				es := &externalsecretsv1.ExternalSecret{}
 				By("updating the CORSProxy System Database external secret",
 					(&testutil.ExpectedResource{
 						Name:        "cors-proxy-system-database",

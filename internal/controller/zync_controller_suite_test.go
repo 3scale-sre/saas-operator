@@ -5,7 +5,7 @@ import (
 	"time"
 
 	saasv1alpha1 "github.com/3scale-sre/saas-operator/api/v1alpha1"
-	externalsecretsv1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1beta1"
+	externalsecretsv1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1"
 	grafanav1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/grafana/v1beta1"
 	testutil "github.com/3scale-sre/saas-operator/test/util"
 	. "github.com/onsi/ginkgo/v2"
@@ -138,7 +138,7 @@ var _ = Describe("Zync controller", func() {
 			Expect(svc.Spec.Selector["deployment"]).To(Equal("zync"))
 			Expect(svc.Spec.Selector["saas.3scale.net/traffic"]).To(Equal("zync"))
 
-			es := &externalsecretsv1beta1.ExternalSecret{}
+			es := &externalsecretsv1.ExternalSecret{}
 			By("deploying the Zync external secret",
 				(&testutil.ExpectedResource{Name: "zync", Namespace: namespace}).
 					Assert(k8sClient, es, timeout, poll))
@@ -200,7 +200,7 @@ var _ = Describe("Zync controller", func() {
 					rvs["deployment/zync-que"] = testutil.GetResourceVersion(
 						k8sClient, &appsv1.Deployment{}, "zync-que", namespace, timeout, poll)
 					rvs["externalsecret/zync"] = testutil.GetResourceVersion(
-						k8sClient, &externalsecretsv1beta1.ExternalSecret{}, "zync", namespace, timeout, poll)
+						k8sClient, &externalsecretsv1.ExternalSecret{}, "zync", namespace, timeout, poll)
 
 					patch := client.MergeFrom(zync.DeepCopy())
 					zync.Spec.API = &saasv1alpha1.APISpec{
@@ -294,7 +294,7 @@ var _ = Describe("Zync controller", func() {
 				Expect(dep.Spec.Template.Spec.Containers[0].LivenessProbe).To(BeNil())
 				Expect(dep.Spec.Template.Spec.Containers[0].ReadinessProbe).To(BeNil())
 
-				es := &externalsecretsv1beta1.ExternalSecret{}
+				es := &externalsecretsv1.ExternalSecret{}
 				By("updating the Zync external secret",
 					(&testutil.ExpectedResource{
 						Name:        "zync",
