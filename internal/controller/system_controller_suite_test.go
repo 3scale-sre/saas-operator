@@ -6,7 +6,7 @@ import (
 	"time"
 
 	saasv1alpha1 "github.com/3scale-sre/saas-operator/api/v1alpha1"
-	externalsecretsv1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1beta1"
+	externalsecretsv1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1"
 	grafanav1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/grafana/v1beta1"
 	pipelinev1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/tekton/v1"
 	testutil "github.com/3scale-sre/saas-operator/test/util"
@@ -308,14 +308,14 @@ var _ = Describe("System controller", func() {
 				// "system-multitenant-assets-s3",
 				"system-app",
 			} {
-				es := &externalsecretsv1beta1.ExternalSecret{}
+				es := &externalsecretsv1.ExternalSecret{}
 
 				By("deploying the system external secret",
 					(&testutil.ExpectedResource{Name: esn, Namespace: namespace}).
 						Assert(k8sClient, es, timeout, poll))
 			}
 
-			es := &externalsecretsv1beta1.ExternalSecret{}
+			es := &externalsecretsv1.ExternalSecret{}
 			By("deploying the system-database external secret with specific configuration",
 				(&testutil.ExpectedResource{Name: "system-database", Namespace: namespace}).
 					Assert(k8sClient, es, timeout, poll))
@@ -946,7 +946,7 @@ var _ = Describe("System controller", func() {
 					}
 
 					rvs["externalsecret/system-database"] = testutil.GetResourceVersion(
-						k8sClient, &externalsecretsv1beta1.ExternalSecret{}, "system-database", namespace, timeout, poll)
+						k8sClient, &externalsecretsv1.ExternalSecret{}, "system-database", namespace, timeout, poll)
 
 					patch := client.MergeFrom(system.DeepCopy())
 
@@ -964,7 +964,7 @@ var _ = Describe("System controller", func() {
 
 			It("updates the system secret properties", func() {
 
-				es := &externalsecretsv1beta1.ExternalSecret{}
+				es := &externalsecretsv1.ExternalSecret{}
 				By("updating the system-database external secret",
 					(&testutil.ExpectedResource{
 						Name:        "system-database",

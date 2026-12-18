@@ -5,7 +5,7 @@ import (
 	"time"
 
 	saasv1alpha1 "github.com/3scale-sre/saas-operator/api/v1alpha1"
-	externalsecretsv1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1beta1"
+	externalsecretsv1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1"
 	grafanav1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/grafana/v1beta1"
 	testutil "github.com/3scale-sre/saas-operator/test/util"
 	. "github.com/onsi/ginkgo/v2"
@@ -91,7 +91,7 @@ var _ = Describe("MappingService controller", func() {
 			Expect(svc.Spec.Selector["deployment"]).To(Equal("mapping-service"))
 			Expect(svc.Spec.Selector["saas.3scale.net/traffic"]).To(Equal("mapping-service"))
 
-			es := &externalsecretsv1beta1.ExternalSecret{}
+			es := &externalsecretsv1.ExternalSecret{}
 			By("deploying the MappingService System Token external secret",
 				(&testutil.ExpectedResource{Name: "mapping-service-system-master-access-token", Namespace: namespace}).
 					Assert(k8sClient, es, timeout, poll))
@@ -136,7 +136,7 @@ var _ = Describe("MappingService controller", func() {
 					rvs["deployment/mappingservice"] = testutil.GetResourceVersion(
 						k8sClient, &appsv1.Deployment{}, "mapping-service", namespace, timeout, poll)
 					rvs["externalsecret/mapping-service-system-master-access-token"] = testutil.GetResourceVersion(
-						k8sClient, &externalsecretsv1beta1.ExternalSecret{}, "mapping-service-system-master-access-token", namespace, timeout, poll)
+						k8sClient, &externalsecretsv1.ExternalSecret{}, "mapping-service-system-master-access-token", namespace, timeout, poll)
 
 					patch := client.MergeFrom(mappingservice.DeepCopy())
 					mappingservice.Spec.Config.APIHost = "updated-example.com"
@@ -186,7 +186,7 @@ var _ = Describe("MappingService controller", func() {
 				Expect(dep.Spec.Template.Spec.Containers[0].LivenessProbe).To(BeNil())
 				Expect(dep.Spec.Template.Spec.Containers[0].ReadinessProbe).To(BeNil())
 
-				es := &externalsecretsv1beta1.ExternalSecret{}
+				es := &externalsecretsv1.ExternalSecret{}
 				By("updating the MappingService System Token external secret",
 					(&testutil.ExpectedResource{
 						Name:        "mapping-service-system-master-access-token",

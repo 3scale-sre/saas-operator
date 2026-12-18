@@ -9,7 +9,7 @@ import (
 	"github.com/3scale-sre/basereconciler/mutators"
 	"github.com/3scale-sre/basereconciler/resource"
 	saasv1alpha1 "github.com/3scale-sre/saas-operator/api/v1alpha1"
-	externalsecretsv1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1beta1"
+	externalsecretsv1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1"
 	"github.com/3scale-sre/saas-operator/internal/pkg/resource_builders/externalsecret"
 	operatorutil "github.com/3scale-sre/saas-operator/internal/pkg/util"
 	clone "github.com/huandu/go-clone/generic"
@@ -271,13 +271,13 @@ func (opts *Options) GenerateExternalSecrets(namespace string, labels map[string
 	list := []resource.TemplateInterface{}
 
 	for _, group := range lo.PartitionBy(opts.FilterFromVaultOptions(), func(item *Option) string { return item.secretName }) {
-		data := []externalsecretsv1beta1.ExternalSecretData{}
+		data := []externalsecretsv1.ExternalSecretData{}
 		name := group[0].secretName
 
 		for _, opt := range group {
-			data = append(data, externalsecretsv1beta1.ExternalSecretData{
+			data = append(data, externalsecretsv1.ExternalSecretData{
 				SecretKey: opt.envVariable,
-				RemoteRef: externalsecretsv1beta1.ExternalSecretDataRemoteRef{
+				RemoteRef: externalsecretsv1.ExternalSecretDataRemoteRef{
 					Key:                strings.TrimPrefix(opt.vaultPath, "secret/data/"),
 					Property:           opt.vaultKey,
 					ConversionStrategy: "Default",
@@ -287,7 +287,7 @@ func (opts *Options) GenerateExternalSecrets(namespace string, labels map[string
 		}
 
 		list = append(list, resource.NewTemplateFromObjectFunction(
-			func() *externalsecretsv1beta1.ExternalSecret {
+			func() *externalsecretsv1.ExternalSecret {
 				return externalsecret.New(types.NamespacedName{Name: name, Namespace: namespace}, labels, secretStoreName, secretStoreKind, refreshInterval, data)
 			}))
 	}

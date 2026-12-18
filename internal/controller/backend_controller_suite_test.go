@@ -7,7 +7,7 @@ import (
 
 	marin3rv1alpha1 "github.com/3scale-sre/marin3r/api/marin3r/v1alpha1"
 	saasv1alpha1 "github.com/3scale-sre/saas-operator/api/v1alpha1"
-	externalsecretsv1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1beta1"
+	externalsecretsv1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1"
 	grafanav1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/grafana/v1beta1"
 	testutil "github.com/3scale-sre/saas-operator/test/util"
 	. "github.com/onsi/ginkgo/v2"
@@ -173,7 +173,7 @@ var _ = Describe("Backend controller", func() {
 				(&testutil.ExpectedResource{Name: "backend", Namespace: namespace}).
 					Assert(k8sClient, gd, timeout, poll))
 
-			esApi := &externalsecretsv1beta1.ExternalSecret{}
+			esApi := &externalsecretsv1.ExternalSecret{}
 			By("deploying the backend-internal-api external secret",
 				(&testutil.ExpectedResource{Name: "backend-internal-api", Namespace: namespace}).
 					Assert(k8sClient, esApi, timeout, poll))
@@ -193,7 +193,7 @@ var _ = Describe("Backend controller", func() {
 				}
 			}
 
-			esHook := &externalsecretsv1beta1.ExternalSecret{}
+			esHook := &externalsecretsv1.ExternalSecret{}
 			By("deploying the backend-system-events-hook external secret",
 				(&testutil.ExpectedResource{Name: "backend-system-events-hook", Namespace: namespace}).
 					Assert(k8sClient, esHook, timeout, poll))
@@ -209,7 +209,7 @@ var _ = Describe("Backend controller", func() {
 					Expect(data.RemoteRef.Key).To(Equal("some-path-hook-password"))
 				}
 
-				esError := &externalsecretsv1beta1.ExternalSecret{}
+				esError := &externalsecretsv1.ExternalSecret{}
 				By("deploying the backend-error-monitoring external secret",
 					(&testutil.ExpectedResource{Name: "backend-error-monitoring", Namespace: namespace}).
 						Assert(k8sClient, esError, timeout, poll))
@@ -273,11 +273,11 @@ var _ = Describe("Backend controller", func() {
 					rvs["deployment/backend-cron"] = testutil.GetResourceVersion(
 						k8sClient, &appsv1.Deployment{}, "backend-cron", namespace, timeout, poll)
 					rvs["externalsecret/backend-internal-api"] = testutil.GetResourceVersion(
-						k8sClient, &externalsecretsv1beta1.ExternalSecret{}, "backend-internal-api", namespace, timeout, poll)
+						k8sClient, &externalsecretsv1.ExternalSecret{}, "backend-internal-api", namespace, timeout, poll)
 					rvs["externalsecret/backend-system-events-hook"] = testutil.GetResourceVersion(
-						k8sClient, &externalsecretsv1beta1.ExternalSecret{}, "backend-system-events-hook", namespace, timeout, poll)
+						k8sClient, &externalsecretsv1.ExternalSecret{}, "backend-system-events-hook", namespace, timeout, poll)
 					rvs["externalsecret/backend-error-monitoring"] = testutil.GetResourceVersion(
-						k8sClient, &externalsecretsv1beta1.ExternalSecret{}, "backend-error-monitoring", namespace, timeout, poll)
+						k8sClient, &externalsecretsv1.ExternalSecret{}, "backend-error-monitoring", namespace, timeout, poll)
 
 					patch := client.MergeFrom(backend.DeepCopy())
 					backend.Spec.Image = &saasv1alpha1.ImageSpec{
@@ -392,7 +392,7 @@ var _ = Describe("Backend controller", func() {
 						LastVersion:    rvs["deployment/backend-cron"],
 					}).Assert(k8sClient, backend, dep, timeout, poll))
 
-				esApi := &externalsecretsv1beta1.ExternalSecret{}
+				esApi := &externalsecretsv1.ExternalSecret{}
 				By("updating the backend-internal-api external secret",
 					(&testutil.ExpectedResource{
 						Name:        "backend-internal-api",
@@ -411,7 +411,7 @@ var _ = Describe("Backend controller", func() {
 					}
 				}
 
-				esHook := &externalsecretsv1beta1.ExternalSecret{}
+				esHook := &externalsecretsv1.ExternalSecret{}
 				By("updating the backend-system-events-hook external secret",
 					(&testutil.ExpectedResource{
 						Name:        "backend-system-events-hook",
@@ -430,7 +430,7 @@ var _ = Describe("Backend controller", func() {
 					}
 				}
 
-				esError := &externalsecretsv1beta1.ExternalSecret{}
+				esError := &externalsecretsv1.ExternalSecret{}
 				By("updating the backend-error-monitoring external secret",
 					(&testutil.ExpectedResource{
 						Name:        "backend-error-monitoring",

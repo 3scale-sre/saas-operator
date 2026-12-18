@@ -7,7 +7,7 @@ import (
 	"time"
 
 	saasv1alpha1 "github.com/3scale-sre/saas-operator/api/v1alpha1"
-	externalsecretsv1beta1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1beta1"
+	externalsecretsv1 "github.com/3scale-sre/saas-operator/internal/pkg/externalapis/externalsecrets/v1"
 	operatorscheme "github.com/3scale-sre/saas-operator/internal/pkg/scheme"
 	"github.com/google/go-cmp/cmp"
 	corev1 "k8s.io/api/core/v1"
@@ -392,27 +392,27 @@ func TestOptions_GenerateExternalSecrets(t *testing.T) {
 				refreshInterval: metav1.Duration{Duration: 60 * time.Second},
 			},
 			want: []client.Object{
-				&externalsecretsv1beta1.ExternalSecret{
+				&externalsecretsv1.ExternalSecret{
 					ObjectMeta: metav1.ObjectMeta{
 						Name:      "secret1",
 						Namespace: "ns",
 						Labels:    map[string]string{"label-key": "label-value"},
 					},
-					Spec: externalsecretsv1beta1.ExternalSecretSpec{
-						SecretStoreRef: externalsecretsv1beta1.SecretStoreRef{
+					Spec: externalsecretsv1.ExternalSecretSpec{
+						SecretStoreRef: externalsecretsv1.SecretStoreRef{
 							Name: "vault",
 							Kind: "SecretStore",
 						},
-						Target: externalsecretsv1beta1.ExternalSecretTarget{
+						Target: externalsecretsv1.ExternalSecretTarget{
 							Name:           "secret1",
 							CreationPolicy: "Owner",
 							DeletionPolicy: "Retain",
 						},
 						RefreshInterval: ptr.To(metav1.Duration{Duration: 60 * time.Second}),
-						Data: []externalsecretsv1beta1.ExternalSecretData{
+						Data: []externalsecretsv1.ExternalSecretData{
 							{
 								SecretKey: "envvar1",
-								RemoteRef: externalsecretsv1beta1.ExternalSecretDataRemoteRef{
+								RemoteRef: externalsecretsv1.ExternalSecretDataRemoteRef{
 									Key:                "path1",
 									Property:           "key1",
 									ConversionStrategy: "Default",
@@ -421,7 +421,7 @@ func TestOptions_GenerateExternalSecrets(t *testing.T) {
 							},
 							{
 								SecretKey: "envvar2",
-								RemoteRef: externalsecretsv1beta1.ExternalSecretDataRemoteRef{
+								RemoteRef: externalsecretsv1.ExternalSecretDataRemoteRef{
 									Key:                "path2",
 									Property:           "key2",
 									ConversionStrategy: "Default",
@@ -431,27 +431,27 @@ func TestOptions_GenerateExternalSecrets(t *testing.T) {
 						},
 					},
 				},
-				&externalsecretsv1beta1.ExternalSecret{
+				&externalsecretsv1.ExternalSecret{
 					ObjectMeta: metav1.ObjectMeta{
 						Name:      "secret2",
 						Namespace: "ns",
 						Labels:    map[string]string{"label-key": "label-value"},
 					},
-					Spec: externalsecretsv1beta1.ExternalSecretSpec{
-						SecretStoreRef: externalsecretsv1beta1.SecretStoreRef{
+					Spec: externalsecretsv1.ExternalSecretSpec{
+						SecretStoreRef: externalsecretsv1.SecretStoreRef{
 							Name: "vault",
 							Kind: "SecretStore",
 						},
-						Target: externalsecretsv1beta1.ExternalSecretTarget{
+						Target: externalsecretsv1.ExternalSecretTarget{
 							Name:           "secret2",
 							CreationPolicy: "Owner",
 							DeletionPolicy: "Retain",
 						},
 						RefreshInterval: ptr.To(metav1.Duration{Duration: 60 * time.Second}),
-						Data: []externalsecretsv1beta1.ExternalSecretData{
+						Data: []externalsecretsv1.ExternalSecretData{
 							{
 								SecretKey: "envvar3",
-								RemoteRef: externalsecretsv1beta1.ExternalSecretDataRemoteRef{
+								RemoteRef: externalsecretsv1.ExternalSecretDataRemoteRef{
 									Key:                "path3",
 									Property:           "key3",
 									ConversionStrategy: "Default",
