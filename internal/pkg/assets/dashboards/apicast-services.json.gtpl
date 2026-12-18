@@ -3,7 +3,10 @@
         "list": [
             {
                 "builtIn": 1,
-                "datasource": "-- Grafana --",
+                "datasource": {
+                    "type": "grafana",
+                    "uid": "-- Grafana --"
+                },
                 "enable": true,
                 "hide": true,
                 "iconColor": "rgba(0, 211, 255, 1)",
@@ -13,7 +16,6 @@
         ]
     },
     "editable": true,
-    "gnetId": null,
     "graphTooltip": 0,
     "links": [],
     "panels": [
@@ -32,12 +34,10 @@
             "type": "row"
         },
         {
-            "aliasColors": {},
-            "bars": false,
-            "dashLength": 10,
-            "dashes": false,
-            "datasource": "$datasource",
-            "fill": 1,
+            "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+            },
             "gridPos": {
                 "h": 10,
                 "w": 12,
@@ -45,28 +45,7 @@
                 "y": 1
             },
             "id": 60,
-            "legend": {
-                "avg": false,
-                "current": false,
-                "max": false,
-                "min": false,
-                "show": true,
-                "total": false,
-                "values": false
-            },
-            "lines": true,
-            "linewidth": 1,
             "links": [],
-            "nullPointMode": "null",
-            "options": {},
-            "percentage": false,
-            "pointradius": 2,
-            "points": false,
-            "renderer": "flot",
-            "seriesOverrides": [],
-            "spaceLength": 10,
-            "stack": false,
-            "steppedLine": false,
             "targets": [
                 {
                     "expr": "sum(rate(upstream_status{namespace=\"$namespace\", pod=~'apicast-$env.*', service_id=\"$service_id\"}[1m])) by (status)",
@@ -76,54 +55,38 @@
                     "refId": "A"
                 }
             ],
-            "thresholds": [],
-            "timeFrom": null,
-            "timeRegions": [],
-            "timeShift": null,
             "title": "Upstream HTTP status codes (per second rate)",
-            "tooltip": {
-                "shared": true,
-                "sort": 2,
-                "value_type": "individual"
-            },
-            "type": "graph",
-            "xaxis": {
-                "buckets": null,
-                "mode": "time",
-                "name": null,
-                "show": true,
-                "values": []
-            },
-            "yaxes": [
-                {
-                    "decimals": 0,
-                    "format": "short",
-                    "label": null,
-                    "logBase": 1,
-                    "max": null,
-                    "min": null,
-                    "show": true
+            "type": "timeseries",
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {
+                        "axisPlacement": "auto",
+                        "drawStyle": "line",
+                        "showPoints": "never",
+                        "lineWidth": 1,
+                        "fillOpacity": 10,
+                        "spanNulls": false
+                    },
+                    "unit": "short",
+                    "decimals": 0
                 },
-                {
-                    "format": "reqps",
-                    "label": null,
-                    "logBase": 1,
-                    "max": null,
-                    "min": null,
-                    "show": true
+                "overrides": []
+            },
+            "options": {
+                "legend": {
+                    "displayMode": "list",
+                    "showLegend": true,
+                    "placement": "bottom",
+                    "calcs": []
+                },
+                "tooltip": {
+                    "mode": "multi",
+                    "sort": "desc"
                 }
-            ],
-            "yaxis": {
-                "align": false,
-                "alignLevel": null
-            }
+            },
+            "pluginVersion": "12.3.0"
         },
         {
-            "aliasColors": {},
-            "bars": false,
-            "dashLength": 10,
-            "dashes": false,
-            "fill": 5,
             "gridPos": {
                 "h": 10,
                 "w": 12,
@@ -131,28 +94,7 @@
                 "y": 1
             },
             "id": 63,
-            "legend": {
-                "avg": false,
-                "current": false,
-                "max": false,
-                "min": false,
-                "show": true,
-                "total": false,
-                "values": false
-            },
-            "lines": true,
-            "linewidth": 1,
             "links": [],
-            "nullPointMode": "null",
-            "options": {},
-            "percentage": false,
-            "pointradius": 2,
-            "points": false,
-            "renderer": "flot",
-            "seriesOverrides": [],
-            "spaceLength": 10,
-            "stack": false,
-            "steppedLine": false,
             "targets": [
                 {
                     "expr": "histogram_quantile($percentile/100, sum(rate(total_response_time_seconds_bucket{namespace=\"$namespace\", pod=~'apicast-$env.*', service_id=\"$service_id\"}[1m])) by (le))",
@@ -169,78 +111,49 @@
                     "refId": "B"
                 }
             ],
-            "thresholds": [],
-            "timeFrom": null,
-            "timeRegions": [],
-            "timeShift": null,
             "title": "Total request time vs upstream request time (${percentile}th percentile)",
-            "tooltip": {
-                "shared": true,
-                "sort": 2,
-                "value_type": "individual"
-            },
-            "type": "graph",
-            "xaxis": {
-                "buckets": null,
-                "mode": "time",
-                "name": null,
-                "show": true,
-                "values": []
-            },
-            "yaxes": [
-                {
-                    "decimals": null,
-                    "format": "s",
-                    "label": "",
-                    "logBase": 1,
-                    "max": null,
-                    "min": null,
-                    "show": true
+            "type": "timeseries",
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {
+                        "axisPlacement": "auto",
+                        "drawStyle": "line",
+                        "showPoints": "never",
+                        "lineWidth": 1,
+                        "fillOpacity": 50,
+                        "spanNulls": false
+                    },
+                    "unit": "s"
                 },
-                {
-                    "format": "short",
-                    "label": null,
-                    "logBase": 1,
-                    "max": null,
-                    "min": null,
-                    "show": true
+                "overrides": []
+            },
+            "options": {
+                "legend": {
+                    "displayMode": "list",
+                    "showLegend": true,
+                    "placement": "bottom",
+                    "calcs": []
+                },
+                "tooltip": {
+                    "mode": "multi",
+                    "sort": "desc"
                 }
-            ],
-            "yaxis": {
-                "align": false,
-                "alignLevel": null
-            }
+            },
+            "pluginVersion": "12.3.0"
         },
         {
-            "cards": {
-                "cardPadding": null,
-                "cardRound": null
+            "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
             },
-            "color": {
-                "cardColor": "#73BF69",
-                "colorScale": "sqrt",
-                "colorScheme": "interpolateOranges",
-                "exponent": 0.5,
-                "mode": "opacity"
-            },
-            "dataFormat": "tsbuckets",
-            "datasource": "$datasource",
             "gridPos": {
                 "h": 10,
                 "w": 12,
                 "x": 0,
                 "y": 11
             },
-            "heatmap": {},
-            "hideZeroBuckets": false,
-            "highlightCards": true,
             "id": 58,
-            "legend": {
-                "show": true
-            },
             "links": [],
-            "options": {},
-            "reverseYBuckets": false,
             "targets": [
                 {
                     "expr": "sum(rate(total_response_time_seconds_bucket{namespace=\"$namespace\", pod=~\"apicast-$env-.*\", service_id=\"$service_id\"}[1m])) by (le)",
@@ -251,62 +164,62 @@
                     "refId": "A"
                 }
             ],
-            "timeFrom": null,
-            "timeShift": null,
             "title": "Response time heatmap (by time bucket)",
-            "tooltip": {
-                "show": true,
-                "showHistogram": true
-            },
             "type": "heatmap",
-            "xAxis": {
-                "show": true
+            "fieldConfig": {
+                "defaults": {},
+                "overrides": []
             },
-            "xBucketNumber": null,
-            "xBucketSize": null,
-            "yAxis": {
-                "decimals": 0,
-                "format": "s",
-                "logBase": 1,
-                "max": null,
-                "min": null,
-                "show": true,
-                "splitFactor": null
+            "options": {
+                "calculate": false,
+                "calculation": {},
+                "color": {
+                    "scheme": "Oranges",
+                    "fill": "#73BF69",
+                    "reverse": false,
+                    "exponent": 0.5,
+                    "steps": 128,
+                    "mode": "opacity",
+                    "scale": "exponential"
+                },
+                "cellGap": 2,
+                "yAxis": {
+                    "axisPlacement": "left",
+                    "reverse": false,
+                    "unit": "s",
+                    "decimals": 0
+                },
+                "cellValues": {},
+                "rowsFrame": {
+                    "layout": "auto"
+                },
+                "legend": {
+                    "show": true
+                },
+                "showValue": "never",
+                "tooltip": {
+                    "mode": "single",
+                    "yHistogram": true
+                },
+                "exemplars": {
+                    "color": "rgba(255,0,255,0.7)"
+                }
             },
-            "yBucketBound": "auto",
-            "yBucketNumber": null,
-            "yBucketSize": null
+            "pluginVersion": "12.3.0"
         },
         {
-            "cards": {
-                "cardPadding": null,
-                "cardRound": null
+            "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
             },
-            "color": {
-                "cardColor": "#FADE2A",
-                "colorScale": "sqrt",
-                "colorScheme": "interpolateOranges",
-                "exponent": 0.5,
-                "mode": "opacity"
-            },
-            "dataFormat": "tsbuckets",
-            "datasource": "$datasource",
             "gridPos": {
                 "h": 10,
                 "w": 12,
                 "x": 12,
                 "y": 11
             },
-            "heatmap": {},
-            "hideZeroBuckets": false,
-            "highlightCards": true,
             "id": 61,
-            "legend": {
-                "show": true
-            },
             "links": [],
-            "options": {},
-            "reverseYBuckets": false,
             "targets": [
                 {
                     "expr": "sum(rate(upstream_response_time_seconds_bucket{namespace=\"$namespace\", pod=~'apicast-$env.*', service_id=\"$service_id\"}[1m])) by (le)",
@@ -316,36 +229,52 @@
                     "refId": "A"
                 }
             ],
-            "timeFrom": null,
-            "timeShift": null,
             "title": "Upstream response time heatmap (by time bucket)",
-            "tooltip": {
-                "show": true,
-                "showHistogram": true
-            },
             "type": "heatmap",
-            "xAxis": {
-                "show": true
+            "fieldConfig": {
+                "defaults": {},
+                "overrides": []
             },
-            "xBucketNumber": null,
-            "xBucketSize": null,
-            "yAxis": {
-                "decimals": 0,
-                "format": "s",
-                "logBase": 1,
-                "max": null,
-                "min": null,
-                "show": true,
-                "splitFactor": null
+            "options": {
+                "calculate": false,
+                "calculation": {},
+                "color": {
+                    "scheme": "Oranges",
+                    "fill": "#FADE2A",
+                    "reverse": false,
+                    "exponent": 0.5,
+                    "steps": 128,
+                    "mode": "opacity",
+                    "scale": "exponential"
+                },
+                "cellGap": 2,
+                "yAxis": {
+                    "axisPlacement": "left",
+                    "reverse": false,
+                    "unit": "s",
+                    "decimals": 0
+                },
+                "cellValues": {},
+                "rowsFrame": {
+                    "layout": "auto"
+                },
+                "legend": {
+                    "show": true
+                },
+                "showValue": "never",
+                "tooltip": {
+                    "mode": "single",
+                    "yHistogram": true
+                },
+                "exemplars": {
+                    "color": "rgba(255,0,255,0.7)"
+                }
             },
-            "yBucketBound": "auto",
-            "yBucketNumber": null,
-            "yBucketSize": null
+            "pluginVersion": "12.3.0"
         }
     ],
-    "refresh": "10s",
-    "schemaVersion": 18,
-    "style": "dark",
+    "refresh": "30s",
+    "schemaVersion": 42,
     "tags": [
         "3scale",
         "apicast"
@@ -423,7 +352,10 @@
             },
             {
                 "allValue": null,
-                "datasource": "$datasource",
+                "datasource": {
+                    "type": "prometheus",
+                    "uid": "${datasource}"
+                },
                 "definition": "label_values(total_response_time_seconds_bucket{pod=~'apicast-$env.*'}, service_id)",
                 "hide": 0,
                 "includeAll": false,
@@ -436,13 +368,7 @@
                 "regex": "",
                 "skipUrlSync": false,
                 "sort": 0,
-                "tagValuesQuery": "label_values(total_response_time_seconds_bucket{pod=~'apicast-$env.*', service_system_name=\"$tag\"}, service_id}",
-                "tags": [
-                    "api"
-                ],
-                "tagsQuery": "label_values(total_response_time_seconds_bucket{pod=~'apicast-$env.*'}, service_system_name)",
-                "type": "query",
-                "useTags": true
+                "type": "query"
             },
             {
                 "allValue": null,
@@ -450,30 +376,23 @@
                     "text": "api",
                     "value": "api"
                 },
-                "datasource": "$datasource",
+                "datasource": {
+                    "type": "prometheus",
+                    "uid": "${datasource}"
+                },
                 "definition": "label_values(total_response_time_seconds_bucket{pod=~\"apicast-$env-.*\", service_id=\"$service_id\"}, service_system_name)",
                 "hide": 2,
                 "includeAll": false,
                 "label": "",
                 "multi": true,
                 "name": "service_name",
-                "options": [
-                    {
-                        "selected": true,
-                        "text": "api",
-                        "value": "api"
-                    }
-                ],
+                "options": [],
                 "query": "label_values(total_response_time_seconds_bucket{pod=~\"apicast-$env-.*\", service_id=\"$service_id\"}, service_system_name)",
-                "refresh": 0,
+                "refresh": 1,
                 "regex": "",
                 "skipUrlSync": false,
                 "sort": 0,
-                "tagValuesQuery": "",
-                "tags": [],
-                "tagsQuery": "",
-                "type": "query",
-                "useTags": false
+                "type": "query"
             },
             {
                 "allValue": null,
@@ -541,17 +460,6 @@
             "1h",
             "2h",
             "1d"
-        ],
-        "time_options": [
-            "5m",
-            "15m",
-            "1h",
-            "6h",
-            "12h",
-            "24h",
-            "2d",
-            "7d",
-            "30d"
         ]
     },
     "timezone": "",

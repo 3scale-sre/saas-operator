@@ -3,7 +3,10 @@
     "list": [
       {
         "builtIn": 1,
-        "datasource": "-- Grafana --",
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
         "enable": true,
         "hide": true,
         "iconColor": "rgba(0, 211, 255, 1)",
@@ -13,7 +16,6 @@
     ]
   },
   "editable": true,
-  "gnetId": null,
   "graphTooltip": 0,
   "id": 1,
   "links": [],
@@ -33,50 +35,18 @@
       "type": "row"
     },
     {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "fill": 1,
-      "fillGradient": 0,
       "gridPos": {
         "h": 8,
         "w": 12,
         "x": 0,
         "y": 1
       },
-      "hiddenSeries": false,
       "id": 39,
-      "legend": {
-        "avg": false,
-        "current": false,
-        "max": false,
-        "min": false,
-        "show": true,
-        "total": false,
-        "values": false
-      },
-      "lines": true,
-      "linewidth": 1,
       "links": [],
-      "nullPointMode": "null",
-      "options": {
-        "alertThreshold": true
-      },
-      "percentage": false,
-      "pluginVersion": "7.5.15",
-      "pointradius": 2,
-      "points": false,
-      "renderer": "flot",
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
       "targets": [
         {
           "exemplar": true,
@@ -97,97 +67,52 @@
           "refId": "B"
         }
       ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeRegions": [],
-      "timeShift": null,
       "title": "Total listener requests per second (by request type)",
-      "tooltip": {
-        "shared": true,
-        "sort": 2,
-        "value_type": "individual"
-      },
-      "type": "graph",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
-        {
-          "$$hashKey": "object:1802",
-          "decimals": 0,
-          "format": "reqps",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": "0",
-          "show": true
-        },
-        {
-          "$$hashKey": "object:1803",
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": true
-        }
-      ],
-      "yaxis": {
-        "align": false,
-        "alignLevel": null
-      }
-    },
-    {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "$datasource",
+      "type": "timeseries",
       "fieldConfig": {
-        "defaults": {},
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "showPoints": "never",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "spanNulls": false
+          },
+          "unit": "reqps",
+          "decimals": 0,
+          "min": 0
+        },
         "overrides": []
       },
-      "fill": 1,
-      "fillGradient": 0,
+      "options": {
+        "alertThreshold": true,
+        "legend": {
+          "displayMode": "list",
+          "showLegend": true,
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.0"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
       "gridPos": {
         "h": 8,
         "w": 12,
         "x": 12,
         "y": 1
       },
-      "hiddenSeries": false,
       "id": 41,
-      "legend": {
-        "avg": false,
-        "current": false,
-        "hideEmpty": true,
-        "hideZero": true,
-        "max": false,
-        "min": false,
-        "show": true,
-        "total": false,
-        "values": false
-      },
-      "lines": true,
-      "linewidth": 1,
       "links": [],
-      "nullPointMode": "null",
-      "options": {
-        "alertThreshold": true
-      },
-      "percentage": false,
-      "pluginVersion": "7.5.15",
-      "pointradius": 2,
-      "points": false,
-      "renderer": "flot",
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
       "targets": [
         {
           "exemplar": true,
@@ -208,84 +133,93 @@
           "refId": "B"
         }
       ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeRegions": [],
-      "timeShift": null,
       "title": "Total listener requests per second (by response code)",
-      "tooltip": {
-        "shared": true,
-        "sort": 2,
-        "value_type": "individual"
-      },
-      "type": "graph",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
-        {
-          "$$hashKey": "object:1698",
+      "type": "timeseries",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "showPoints": "never",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "spanNulls": false
+          },
+          "unit": "reqps",
           "decimals": 0,
-          "format": "reqps",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": "0",
-          "show": true
+          "min": 0
         },
-        {
-          "$$hashKey": "object:1699",
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": true
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byValue",
+              "options": {
+                "reducer": "allIsZero",
+                "op": "gte",
+                "value": 0
+              }
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "tooltip": true,
+                  "viz": false,
+                  "legend": true
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byValue",
+              "options": {
+                "reducer": "allIsNull",
+                "op": "gte",
+                "value": 0
+              }
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "tooltip": true,
+                  "viz": false,
+                  "legend": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "alertThreshold": true,
+        "legend": {
+          "displayMode": "list",
+          "showLegend": true,
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
         }
-      ],
-      "yaxis": {
-        "align": false,
-        "alignLevel": null
-      }
+      },
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
         "y": 9
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 43,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -297,136 +231,62 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Authorize requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 9
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 45,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"authorize\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#FADE2A",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Authorize requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#5794F2",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
         "y": 17
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 47,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -438,136 +298,62 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Authrep requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#5794F2",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 17
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 59,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"authrep\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#5794F2",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Authrep requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#F2495C",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
         "y": 25
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 50,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -579,136 +365,62 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Report requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#F2495C",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 25
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 58,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"report\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#F2495C",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Report requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FF9830",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
         "y": 33
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 60,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -720,136 +432,62 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Authorize (oauth) requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FF9830",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 33
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 61,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"authorize_oauth\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#FF9830",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Authorize (oauth) requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#B877D9",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
         "y": 41
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 62,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -861,101 +499,397 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Authrep (oauth) requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#B877D9",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#B877D9",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
+        }
+      },
+      "pluginVersion": "12.3.0"
+    },
+    {
+      "collapsed": true,
       "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 41
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 49
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 63,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
+      "id": 93,
+      "panels": [
         {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"authrep_oauth\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 50
+          },
+          "id": 45,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"authorize\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Authorize requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#FADE2A",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 50
+          },
+          "id": 59,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"authrep\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Authrep requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#5794F2",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 58
+          },
+          "id": 58,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"report\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Report requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#F2495C",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 58
+          },
+          "id": 61,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"authorize_oauth\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Authorize (oauth) requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#FF9830",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 66
+          },
+          "id": 63,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"authrep_oauth\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Authrep (oauth) requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#B877D9",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Authrep (oauth) requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "title": "Canary - Listeners (collapsed: queried only when expanded)",
+      "type": "row"
     },
     {
       "collapsed": false,
@@ -964,7 +898,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 49
+        "y": 50
       },
       "id": 66,
       "panels": [],
@@ -972,50 +906,18 @@
       "type": "row"
     },
     {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "fill": 1,
-      "fillGradient": 0,
       "gridPos": {
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 50
+        "y": 51
       },
-      "hiddenSeries": false,
       "id": 67,
-      "legend": {
-        "avg": false,
-        "current": false,
-        "max": false,
-        "min": false,
-        "show": true,
-        "total": false,
-        "values": false
-      },
-      "lines": true,
-      "linewidth": 1,
       "links": [],
-      "nullPointMode": "null",
-      "options": {
-        "alertThreshold": true
-      },
-      "percentage": false,
-      "pluginVersion": "7.5.15",
-      "pointradius": 2,
-      "points": false,
-      "renderer": "flot",
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
       "targets": [
         {
           "exemplar": true,
@@ -1036,97 +938,52 @@
           "refId": "B"
         }
       ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeRegions": [],
-      "timeShift": null,
       "title": "Total listener Internal API requests per second (by request type)",
-      "tooltip": {
-        "shared": true,
-        "sort": 2,
-        "value_type": "individual"
-      },
-      "type": "graph",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
-        {
-          "$$hashKey": "object:1490",
-          "decimals": 0,
-          "format": "reqps",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": "0",
-          "show": true
-        },
-        {
-          "$$hashKey": "object:1491",
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": true
-        }
-      ],
-      "yaxis": {
-        "align": false,
-        "alignLevel": null
-      }
-    },
-    {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "$datasource",
+      "type": "timeseries",
       "fieldConfig": {
-        "defaults": {},
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "showPoints": "never",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "spanNulls": false
+          },
+          "unit": "reqps",
+          "decimals": 0,
+          "min": 0
+        },
         "overrides": []
       },
-      "fill": 1,
-      "fillGradient": 0,
+      "options": {
+        "alertThreshold": true,
+        "legend": {
+          "displayMode": "list",
+          "showLegend": true,
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.0"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
       "gridPos": {
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 50
+        "y": 51
       },
-      "hiddenSeries": false,
       "id": 68,
-      "legend": {
-        "avg": false,
-        "current": false,
-        "hideEmpty": true,
-        "hideZero": true,
-        "max": false,
-        "min": false,
-        "show": true,
-        "total": false,
-        "values": false
-      },
-      "lines": true,
-      "linewidth": 1,
       "links": [],
-      "nullPointMode": "null",
-      "options": {
-        "alertThreshold": true
-      },
-      "percentage": false,
-      "pluginVersion": "7.5.15",
-      "pointradius": 2,
-      "points": false,
-      "renderer": "flot",
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
       "targets": [
         {
           "exemplar": true,
@@ -1147,85 +1004,94 @@
           "refId": "B"
         }
       ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeRegions": [],
-      "timeShift": null,
       "title": "Total listener Internal API requests per second (by response code)",
-      "tooltip": {
-        "shared": true,
-        "sort": 2,
-        "value_type": "individual"
-      },
-      "type": "graph",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
-        {
-          "$$hashKey": "object:1594",
+      "type": "timeseries",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "showPoints": "never",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "spanNulls": false
+          },
+          "unit": "reqps",
           "decimals": 0,
-          "format": "reqps",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": "0",
-          "show": true
+          "min": 0
         },
-        {
-          "$$hashKey": "object:1595",
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": true
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byValue",
+              "options": {
+                "reducer": "allIsZero",
+                "op": "gte",
+                "value": 0
+              }
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "tooltip": true,
+                  "viz": false,
+                  "legend": true
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byValue",
+              "options": {
+                "reducer": "allIsNull",
+                "op": "gte",
+                "value": 0
+              }
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "tooltip": true,
+                  "viz": false,
+                  "legend": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "alertThreshold": true,
+        "legend": {
+          "displayMode": "list",
+          "showLegend": true,
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
         }
-      ],
-      "yaxis": {
-        "align": false,
-        "alignLevel": null
-      }
+      },
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "description": "",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 58
+        "y": 59
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 69,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -1237,137 +1103,63 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Alerts requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 58
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 70,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"alerts\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#FADE2A",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Alerts requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "description": "",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 66
+        "y": 67
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 71,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -1379,137 +1171,63 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Application Keys requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 66
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 72,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"application_keys\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#FADE2A",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Application Keys requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "description": "",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 74
+        "y": 75
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 73,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -1521,137 +1239,63 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Referrer Filters requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 74
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 74,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"application_referrer_filters\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#FADE2A",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Referrer Filters requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "description": "",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 82
+        "y": 83
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 75,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -1663,137 +1307,63 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Applications requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 82
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 76,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"applications\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#FADE2A",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Applications requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "description": "",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 90
+        "y": 91
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 77,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -1805,137 +1375,63 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Integration Errors API requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 90
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 78,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"errors\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#FADE2A",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Integration Errors API requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "description": "",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 98
+        "y": 99
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 79,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -1947,137 +1443,63 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Events requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 98
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 80,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"events\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#FADE2A",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Events requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "description": "",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 106
+        "y": 107
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 81,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -2089,138 +1511,63 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Metrics requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
-      "description": "",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 106
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 82,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"metrics\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#FADE2A",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Metrics requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "description": "",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 114
+        "y": 115
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 83,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -2232,138 +1579,63 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Service Tokens requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
-      "description": "",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 114
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 84,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"service_tokens\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#FADE2A",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Service Tokens requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "description": "",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 122
+        "y": 123
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 85,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -2375,137 +1647,63 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Services requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
-      "description": "",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 122
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 86,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"services\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#FADE2A",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Services requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "description": "",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 130
+        "y": 131
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 87,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -2517,138 +1715,63 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Stats requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
-      "description": "",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 130
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 88,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"stats\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#FADE2A",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Stats requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "description": "",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 138
+        "y": 139
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 89,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -2660,138 +1783,63 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Usage Limits requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
-      "description": "",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 138
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 90,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"usage_limits\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#FADE2A",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Usage Limits requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "description": "",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 146
+        "y": 147
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 91,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -2803,102 +1851,871 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Utilization requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#FADE2A",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
-      "description": "",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#FADE2A",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
+        }
+      },
+      "pluginVersion": "12.3.0"
+    },
+    {
+      "collapsed": true,
       "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 146
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 155
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 92,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
+      "id": 94,
+      "panels": [
         {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"utilization\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 156
+          },
+          "id": 70,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"alerts\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Alerts requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#FADE2A",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 156
+          },
+          "id": 72,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"application_keys\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Application Keys requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#FADE2A",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 164
+          },
+          "id": 74,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"application_referrer_filters\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Referrer Filters requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#FADE2A",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 164
+          },
+          "id": 76,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"applications\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Applications requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#FADE2A",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 172
+          },
+          "id": 78,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"errors\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Integration Errors API requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#FADE2A",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 172
+          },
+          "id": 80,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"events\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Events requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#FADE2A",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "description": "",
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 180
+          },
+          "id": 82,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"metrics\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Metrics requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#FADE2A",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "description": "",
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 180
+          },
+          "id": 84,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"service_tokens\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Service Tokens requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#FADE2A",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "description": "",
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 188
+          },
+          "id": 86,
+          "links": [],
+          "targets": [
+            {
+              "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"services\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Services requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#FADE2A",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "description": "",
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 188
+          },
+          "id": 88,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"stats\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Stats requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#FADE2A",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "description": "",
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 196
+          },
+          "id": 90,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"usage_limits\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Usage Limits requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#FADE2A",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "description": "",
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 196
+          },
+          "id": 92,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_listener_internal_api_response_times_seconds_bucket{namespace=\"$namespace\",request_type=\"utilization\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Utilization requests per second heatmap (by response time bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#FADE2A",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Utilization requests per second heatmap (by response time bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "title": "Canary - Listeners Internal API (collapsed: queried only when expanded)",
+      "type": "row"
     },
     {
       "collapsed": false,
@@ -2907,7 +2724,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 154
+        "y": 156
       },
       "id": 52,
       "panels": [],
@@ -2915,50 +2732,18 @@
       "type": "row"
     },
     {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "fill": 1,
-      "fillGradient": 0,
       "gridPos": {
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 155
+        "y": 157
       },
-      "hiddenSeries": false,
       "id": 49,
-      "legend": {
-        "avg": false,
-        "current": false,
-        "max": false,
-        "min": false,
-        "show": true,
-        "total": false,
-        "values": false
-      },
-      "lines": true,
-      "linewidth": 1,
       "links": [],
-      "nullPointMode": "null",
-      "options": {
-        "alertThreshold": true
-      },
-      "percentage": false,
-      "pluginVersion": "7.5.15",
-      "pointradius": 2,
-      "points": false,
-      "renderer": "flot",
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
       "targets": [
         {
           "exemplar": true,
@@ -2979,84 +2764,52 @@
           "refId": "B"
         }
       ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeRegions": [],
-      "timeShift": null,
       "title": "Total jobs per second (by job type)",
-      "tooltip": {
-        "shared": true,
-        "sort": 2,
-        "value_type": "individual"
-      },
-      "type": "graph",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
-        {
-          "$$hashKey": "object:2008",
+      "type": "timeseries",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "showPoints": "never",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "spanNulls": false
+          },
+          "unit": "ops",
           "decimals": 0,
-          "format": "ops",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": "0",
-          "show": true
+          "min": 0
         },
-        {
-          "$$hashKey": "object:2009",
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": true
+        "overrides": []
+      },
+      "options": {
+        "alertThreshold": true,
+        "legend": {
+          "displayMode": "list",
+          "showLegend": true,
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
         }
-      ],
-      "yaxis": {
-        "align": false,
-        "alignLevel": null
-      }
+      },
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#5794F2",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 163
+        "y": 165
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 54,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -3068,136 +2821,62 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Report jobs per second heatmap (by runtime bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#5794F2",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 163
-      },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 55,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
-        {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_worker_job_runtime_seconds_bucket{namespace=\"$namespace\",type=\"ReportJob\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#5794F2",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
         }
-      ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Report jobs per second heatmap (by runtime bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
       },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "pluginVersion": "12.3.0"
     },
     {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#b4ff00",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 171
+        "y": 173
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
       "id": 56,
-      "legend": {
-        "show": false
-      },
       "links": [],
-      "pluginVersion": "7.5.15",
-      "reverseYBuckets": false,
       "targets": [
         {
           "exemplar": true,
@@ -3209,101 +2888,196 @@
           "refId": "A"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Notify jobs per second heatmap (by runtime bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
       "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
-    },
-    {
-      "cards": {
-        "cardPadding": null,
-        "cardRound": null
-      },
-      "color": {
-        "cardColor": "#b4ff00",
-        "colorScale": "sqrt",
-        "colorScheme": "interpolateOranges",
-        "exponent": 0.5,
-        "mode": "opacity"
-      },
-      "dataFormat": "tsbuckets",
-      "datasource": "$datasource",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
+      "options": {
+        "calculate": false,
+        "calculation": {},
+        "color": {
+          "scheme": "Oranges",
+          "fill": "#b4ff00",
+          "reverse": false,
+          "exponent": 0.5,
+          "steps": 128,
+          "mode": "opacity",
+          "scale": "exponential"
+        },
+        "cellGap": 2,
+        "yAxis": {
+          "axisPlacement": "left",
+          "reverse": false,
+          "unit": "s",
+          "decimals": 0
+        },
+        "cellValues": {},
+        "rowsFrame": {
+          "layout": "auto"
+        },
+        "legend": {
+          "show": false
+        },
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "yHistogram": false
+        },
+        "exemplars": {
+          "color": "rgba(255,0,255,0.7)"
+        }
+      },
+      "pluginVersion": "12.3.0"
+    },
+    {
+      "collapsed": true,
       "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 171
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 181
       },
-      "heatmap": {},
-      "hideZeroBuckets": false,
-      "highlightCards": true,
-      "id": 57,
-      "legend": {
-        "show": false
-      },
-      "links": [],
-      "reverseYBuckets": false,
-      "targets": [
+      "id": 95,
+      "panels": [
         {
-          "exemplar": true,
-          "expr": "sum(rate(apisonator_worker_job_runtime_seconds_bucket{namespace=\"$namespace\",type=\"NotifyJob\",pod=~\".*canary.*\"}[1m])) by (le)",
-          "format": "heatmap",
-          "interval": "1m",
-          "intervalFactor": 10,
-          "legendFormat": "{{`{{le}}`}}",
-          "refId": "A"
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 182
+          },
+          "id": 55,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_worker_job_runtime_seconds_bucket{namespace=\"$namespace\",type=\"ReportJob\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Report jobs per second heatmap (by runtime bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#5794F2",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 182
+          },
+          "id": 57,
+          "links": [],
+          "targets": [
+            {
+              "exemplar": true,
+              "expr": "sum(rate(apisonator_worker_job_runtime_seconds_bucket{namespace=\"$namespace\",type=\"NotifyJob\",pod=~\".*canary.*\"}[1m])) by (le)",
+              "format": "heatmap",
+              "interval": "1m",
+              "intervalFactor": 10,
+              "legendFormat": "{{`{{le}}`}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Canary Notify jobs per second heatmap (by runtime bucket in seconds)",
+          "type": "heatmap",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "options": {
+            "calculate": false,
+            "calculation": {},
+            "color": {
+              "scheme": "Oranges",
+              "fill": "#b4ff00",
+              "reverse": false,
+              "exponent": 0.5,
+              "steps": 128,
+              "mode": "opacity",
+              "scale": "exponential"
+            },
+            "cellGap": 2,
+            "yAxis": {
+              "axisPlacement": "left",
+              "reverse": false,
+              "unit": "s",
+              "decimals": 0
+            },
+            "cellValues": {},
+            "rowsFrame": {
+              "layout": "auto"
+            },
+            "legend": {
+              "show": false
+            },
+            "showValue": "never",
+            "tooltip": {
+              "mode": "single",
+              "yHistogram": false
+            },
+            "exemplars": {
+              "color": "rgba(255,0,255,0.7)"
+            }
+          },
+          "pluginVersion": "12.3.0"
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "Canary Notify jobs per second heatmap (by runtime bucket in seconds)",
-      "tooltip": {
-        "show": true,
-        "showHistogram": false
-      },
-      "type": "heatmap",
-      "xAxis": {
-        "show": true
-      },
-      "xBucketNumber": null,
-      "xBucketSize": null,
-      "yAxis": {
-        "decimals": 0,
-        "format": "s",
-        "logBase": 1,
-        "max": null,
-        "min": null,
-        "show": true,
-        "splitFactor": null
-      },
-      "yBucketBound": "auto",
-      "yBucketNumber": null,
-      "yBucketSize": null
+      "title": "Canary - Workers (collapsed: queried only when expanded)",
+      "type": "row"
     },
     {
       "collapsed": false,
@@ -3312,7 +3086,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 179
+        "y": 182
       },
       "id": 13,
       "panels": [],
@@ -3321,74 +3095,23 @@
       "type": "row"
     },
     {
-      "cacheTimeout": null,
-      "colorBackground": true,
-      "colorValue": false,
-      "colors": [
-        "#F2495C",
-        "rgba(237, 129, 40, 0.89)",
-        "#299c46"
-      ],
-      "datasource": "$datasource",
-      "decimals": 0,
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
-      "format": "none",
-      "gauge": {
-        "maxValue": 100,
-        "minValue": 0,
-        "show": false,
-        "thresholdLabels": false,
-        "thresholdMarkers": true
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
       "gridPos": {
         "h": 3,
         "w": 6,
         "x": 0,
-        "y": 180
+        "y": 183
       },
       "hideTimeOverride": true,
       "id": 30,
-      "interval": "",
       "links": [],
-      "mappingType": 1,
-      "mappingTypes": [
-        {
-          "name": "value to text",
-          "value": 1
-        },
-        {
-          "name": "range to text",
-          "value": 2
-        }
-      ],
       "maxDataPoints": 100,
-      "nullPointMode": "connected",
-      "nullText": null,
-      "pluginVersion": "6.2.4",
-      "postfix": "",
-      "postfixFontSize": "50%",
-      "prefix": "",
-      "prefixFontSize": "50%",
-      "rangeMaps": [
-        {
-          "from": "null",
-          "text": "N/A",
-          "to": "null"
-        }
-      ],
       "scopedVars": {
         "deployment": {}
-       },
-      "sparkline": {
-        "fillColor": "rgba(31, 118, 189, 0.18)",
-        "full": false,
-        "lineColor": "rgb(31, 120, 193)",
-        "show": false
       },
-      "tableColumn": "",
       "targets": [
         {
           "expr": "sum(kube_deployment_status_replicas_available{namespace='$namespace',deployment=~'$deployment'})",
@@ -3398,90 +3121,76 @@
           "refId": "A"
         }
       ],
-      "thresholds": "1,2",
       "timeFrom": "30s",
       "timeShift": "30s",
       "title": "Running pods",
-      "type": "singlestat",
-      "valueFontSize": "80%",
-      "valueMaps": [
-        {
-          "op": "=",
-          "text": "0",
-          "value": "null"
-        }
-      ],
-      "valueName": "avg"
-    },
-    {
-      "cacheTimeout": null,
-      "colorBackground": true,
-      "colorPrefix": false,
-      "colorValue": false,
-      "colors": [
-        "#299c46",
-        "rgba(237, 129, 40, 0.89)",
-        "#F2495C"
-      ],
-      "datasource": "$datasource",
-      "decimals": 0,
+      "type": "stat",
       "fieldConfig": {
-        "defaults": {},
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#F2495C"
+              },
+              {
+                "value": 1,
+                "color": "rgba(237, 129, 40, 0.89)"
+              },
+              {
+                "value": 2,
+                "color": "#299c46"
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "0",
+                  "color": "#F2495C"
+                }
+              }
+            }
+          ]
+        },
         "overrides": []
       },
-      "format": "none",
-      "gauge": {
-        "maxValue": 100,
-        "minValue": 0,
-        "show": false,
-        "thresholdLabels": false,
-        "thresholdMarkers": true
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "mean"
+          ]
+        },
+        "orientation": "horizontal",
+        "graphMode": "none",
+        "colorMode": "background"
+      },
+      "pluginVersion": "12.3.0"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
       "gridPos": {
         "h": 3,
         "w": 6,
         "x": 6,
-        "y": 180
+        "y": 183
       },
       "hideTimeOverride": true,
       "id": 32,
-      "interval": null,
       "links": [],
-      "mappingType": 1,
-      "mappingTypes": [
-        {
-          "name": "value to text",
-          "value": 1
-        },
-        {
-          "name": "range to text",
-          "value": 2
-        }
-      ],
       "maxDataPoints": 100,
-      "nullPointMode": "connected",
-      "nullText": null,
-      "postfix": "",
-      "postfixFontSize": "50%",
-      "prefix": "",
-      "prefixFontSize": "50%",
-      "rangeMaps": [
-        {
-          "from": "null",
-          "text": "N/A",
-          "to": "null"
-        }
-      ],
       "scopedVars": {
         "deployment": {}
-       },
-      "sparkline": {
-        "fillColor": "rgba(31, 118, 189, 0.18)",
-        "full": false,
-        "lineColor": "rgb(31, 120, 193)",
-        "show": false
       },
-      "tableColumn": "",
       "targets": [
         {
           "expr": "sum(kube_deployment_status_replicas_unavailable{namespace='$namespace',deployment=~'$deployment'})",
@@ -3490,90 +3199,76 @@
           "refId": "A"
         }
       ],
-      "thresholds": "1,2",
       "timeFrom": "30s",
       "timeShift": "30s",
       "title": "Unavailable pods",
-      "type": "singlestat",
-      "valueFontSize": "80%",
-      "valueMaps": [
-        {
-          "op": "=",
-          "text": "0",
-          "value": "null"
-        }
-      ],
-      "valueName": "avg"
-    },
-    {
-      "cacheTimeout": null,
-      "colorBackground": true,
-      "colorValue": false,
-      "colors": [
-        "#F2495C",
-        "rgba(237, 129, 40, 0.89)",
-        "#299c46"
-      ],
-      "datasource": "$datasource",
-      "decimals": 0,
+      "type": "stat",
       "fieldConfig": {
-        "defaults": {},
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#299c46"
+              },
+              {
+                "value": 1,
+                "color": "rgba(237, 129, 40, 0.89)"
+              },
+              {
+                "value": 2,
+                "color": "#F2495C"
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "0",
+                  "color": "#299c46"
+                }
+              }
+            }
+          ]
+        },
         "overrides": []
       },
-      "format": "none",
-      "gauge": {
-        "maxValue": 100,
-        "minValue": 0,
-        "show": false,
-        "thresholdLabels": false,
-        "thresholdMarkers": true
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "mean"
+          ]
+        },
+        "orientation": "horizontal",
+        "graphMode": "none",
+        "colorMode": "background"
+      },
+      "pluginVersion": "12.3.0"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
       "gridPos": {
         "h": 3,
         "w": 6,
         "x": 12,
-        "y": 180
+        "y": 183
       },
       "hideTimeOverride": true,
       "id": 37,
-      "interval": "",
       "links": [],
-      "mappingType": 1,
-      "mappingTypes": [
-        {
-          "name": "value to text",
-          "value": 1
-        },
-        {
-          "name": "range to text",
-          "value": 2
-        }
-      ],
       "maxDataPoints": 100,
-      "nullPointMode": "connected",
-      "nullText": null,
-      "pluginVersion": "6.2.4",
-      "postfix": "",
-      "postfixFontSize": "50%",
-      "prefix": "",
-      "prefixFontSize": "50%",
-      "rangeMaps": [
-        {
-          "from": "null",
-          "text": "N/A",
-          "to": "null"
-        }
-      ],
       "scopedVars": {
         "deployment": {}
-       },
-      "sparkline": {
-        "fillColor": "rgba(31, 118, 189, 0.18)",
-        "full": false,
-        "lineColor": "rgb(31, 120, 193)",
-        "show": false
       },
-      "tableColumn": "",
       "targets": [
         {
           "expr": "count(count(container_memory_working_set_bytes{namespace='$namespace',pod=~'$deployment-[a-z0-9]+-[a-z0-9]+'}) by (node))",
@@ -3583,89 +3278,76 @@
           "refId": "A"
         }
       ],
-      "thresholds": "1,2",
       "timeFrom": "30s",
       "timeShift": "30s",
       "title": "Pods distributed on hosts",
-      "type": "singlestat",
-      "valueFontSize": "80%",
-      "valueMaps": [
-        {
-          "op": "=",
-          "text": "0",
-          "value": "null"
-        }
-      ],
-      "valueName": "avg"
-    },
-    {
-      "cacheTimeout": null,
-      "colorBackground": true,
-      "colorValue": false,
-      "colors": [
-        "#299c46",
-        "rgba(237, 129, 40, 0.89)",
-        "#d44a3a"
-      ],
-      "datasource": "$datasource",
-      "decimals": 0,
+      "type": "stat",
       "fieldConfig": {
-        "defaults": {},
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#F2495C"
+              },
+              {
+                "value": 1,
+                "color": "rgba(237, 129, 40, 0.89)"
+              },
+              {
+                "value": 2,
+                "color": "#299c46"
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "0",
+                  "color": "#F2495C"
+                }
+              }
+            }
+          ]
+        },
         "overrides": []
       },
-      "format": "none",
-      "gauge": {
-        "maxValue": 100,
-        "minValue": 0,
-        "show": false,
-        "thresholdLabels": false,
-        "thresholdMarkers": true
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "mean"
+          ]
+        },
+        "orientation": "horizontal",
+        "graphMode": "none",
+        "colorMode": "background"
+      },
+      "pluginVersion": "12.3.0"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
       "gridPos": {
         "h": 3,
         "w": 6,
         "x": 18,
-        "y": 180
+        "y": 183
       },
       "hideTimeOverride": true,
       "id": 36,
-      "interval": null,
       "links": [],
-      "mappingType": 1,
-      "mappingTypes": [
-        {
-          "name": "value to text",
-          "value": 1
-        },
-        {
-          "name": "range to text",
-          "value": 2
-        }
-      ],
       "maxDataPoints": 100,
-      "nullPointMode": "connected",
-      "nullText": null,
-      "postfix": "",
-      "postfixFontSize": "50%",
-      "prefix": "",
-      "prefixFontSize": "50%",
-      "rangeMaps": [
-        {
-          "from": "null",
-          "text": "N/A",
-          "to": "null"
-        }
-      ],
       "scopedVars": {
         "deployment": {}
-       },
-      "sparkline": {
-        "fillColor": "rgba(31, 118, 189, 0.18)",
-        "full": false,
-        "lineColor": "rgb(31, 120, 193)",
-        "show": false
       },
-      "tableColumn": "",
       "targets": [
         {
           "expr": "max(sum(delta(kube_pod_container_status_restarts_total{namespace='$namespace',pod=~'$deployment-[a-z0-9]+-[a-z0-9]+'}[5m])) by (pod))",
@@ -3675,71 +3357,74 @@
           "refId": "A"
         }
       ],
-      "thresholds": "1,2",
       "timeFrom": "30s",
       "timeShift": "30s",
       "title": "Max pods restarts (last 5 minutes)",
-      "type": "singlestat",
-      "valueFontSize": "80%",
-      "valueMaps": [
-        {
-          "op": "=",
-          "text": "0",
-          "value": "null"
-        }
-      ],
-      "valueName": "avg"
-    },
-    {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "$datasource",
+      "type": "stat",
       "fieldConfig": {
-        "defaults": {},
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#299c46"
+              },
+              {
+                "value": 1,
+                "color": "rgba(237, 129, 40, 0.89)"
+              },
+              {
+                "value": 2,
+                "color": "#d44a3a"
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "0",
+                  "color": "#299c46"
+                }
+              }
+            }
+          ]
+        },
         "overrides": []
       },
-      "fill": 1,
-      "fillGradient": 0,
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "mean"
+          ]
+        },
+        "orientation": "horizontal",
+        "graphMode": "none",
+        "colorMode": "background"
+      },
+      "pluginVersion": "12.3.0"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
       "gridPos": {
         "h": 7,
         "w": 24,
         "x": 0,
-        "y": 183
+        "y": 186
       },
-      "hiddenSeries": false,
       "id": 11,
-      "legend": {
-        "avg": false,
-        "current": false,
-        "hideEmpty": true,
-        "hideZero": true,
-        "max": false,
-        "min": false,
-        "show": true,
-        "total": false,
-        "values": false
-      },
-      "lines": true,
-      "linewidth": 1,
       "links": [],
-      "nullPointMode": "null as zero",
-      "options": {
-        "alertThreshold": true
-      },
-      "percentage": false,
-      "pluginVersion": "7.5.15",
-      "pointradius": 5,
-      "points": false,
-      "renderer": "flot",
       "scopedVars": {
         "deployment": {}
-       },
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
+      },
       "targets": [
         {
           "expr": "kube_deployment_status_replicas{namespace='$namespace',deployment=~'$deployment'}",
@@ -3772,99 +3457,96 @@
           "refId": "D"
         }
       ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeRegions": [],
-      "timeShift": null,
       "title": "Pod count (total, avail, unvail) and pods hosts distribution",
-      "tooltip": {
-        "shared": true,
-        "sort": 2,
-        "value_type": "individual"
-      },
-      "type": "graph",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
-        {
+      "type": "timeseries",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "showPoints": "never",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "spanNulls": false
+          },
+          "unit": "short",
           "decimals": 0,
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": 0,
-          "show": true
+          "min": 0
         },
-        {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": false
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byValue",
+              "options": {
+                "reducer": "allIsZero",
+                "op": "gte",
+                "value": 0
+              }
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "tooltip": true,
+                  "viz": false,
+                  "legend": true
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byValue",
+              "options": {
+                "reducer": "allIsNull",
+                "op": "gte",
+                "value": 0
+              }
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "tooltip": true,
+                  "viz": false,
+                  "legend": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "alertThreshold": true,
+        "legend": {
+          "displayMode": "list",
+          "showLegend": true,
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
         }
-      ],
-      "yaxis": {
-        "align": false,
-        "alignLevel": null
-      }
+      },
+      "pluginVersion": "12.3.0"
     },
     {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "fill": 1,
-      "fillGradient": 0,
       "gridPos": {
         "h": 6,
         "w": 24,
         "x": 0,
-        "y": 190
+        "y": 193
       },
-      "hiddenSeries": false,
       "id": 9,
-      "legend": {
-        "avg": false,
-        "current": false,
-        "hideEmpty": true,
-        "hideZero": true,
-        "max": false,
-        "min": false,
-        "show": true,
-        "total": false,
-        "values": false
-      },
-      "lines": true,
-      "linewidth": 1,
       "links": [],
-      "nullPointMode": "null",
-      "options": {
-        "alertThreshold": true
-      },
-      "percentage": false,
-      "pluginVersion": "7.5.15",
-      "pointradius": 2,
-      "points": false,
-      "renderer": "flot",
-      "repeatedByRow": false,
       "scopedVars": {
         "deployment": {}
-       },
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
+      },
       "targets": [
         {
           "expr": "sum(delta(kube_pod_container_status_restarts_total{namespace='$namespace',pod=~'$deployment-[a-z0-9]+-[a-z0-9]+'}[5m])) by (pod)",
@@ -3874,46 +3556,77 @@
           "refId": "A"
         }
       ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeRegions": [],
-      "timeShift": null,
       "title": "Pods restarts (last 5 minutes)",
-      "tooltip": {
-        "shared": true,
-        "sort": 0,
-        "value_type": "individual"
-      },
-      "type": "graph",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
-        {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": true
+      "type": "timeseries",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "showPoints": "never",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "spanNulls": false
+          },
+          "unit": "short"
         },
-        {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": true
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byValue",
+              "options": {
+                "reducer": "allIsZero",
+                "op": "gte",
+                "value": 0
+              }
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "tooltip": true,
+                  "viz": false,
+                  "legend": true
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byValue",
+              "options": {
+                "reducer": "allIsNull",
+                "op": "gte",
+                "value": 0
+              }
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "tooltip": true,
+                  "viz": false,
+                  "legend": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "alertThreshold": true,
+        "legend": {
+          "displayMode": "list",
+          "showLegend": true,
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
         }
-      ],
-      "yaxis": {
-        "align": false,
-        "alignLevel": null
-      }
+      },
+      "pluginVersion": "12.3.0"
     },
     {
       "collapsed": false,
@@ -3922,7 +3635,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 196
+        "y": 199
       },
       "id": 4,
       "panels": [],
@@ -3931,51 +3644,18 @@
       "type": "row"
     },
     {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "fill": 1,
-      "fillGradient": 0,
       "gridPos": {
         "h": 7,
         "w": 24,
         "x": 0,
-        "y": 197
+        "y": 200
       },
-      "hiddenSeries": false,
       "id": 64,
-      "interval": "",
-      "legend": {
-        "avg": false,
-        "current": false,
-        "max": false,
-        "min": false,
-        "show": true,
-        "total": false,
-        "values": false
-      },
-      "lines": true,
-      "linewidth": 1,
       "links": [],
-      "nullPointMode": "null as zero",
-      "options": {
-        "alertThreshold": true
-      },
-      "percentage": false,
-      "pluginVersion": "7.5.15",
-      "pointradius": 5,
-      "points": false,
-      "renderer": "flot",
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
       "targets": [
         {
           "expr": "sum(node_namespace_pod_container:container_cpu_usage_seconds_total:sum_irate{namespace=~'$namespace',pod=~'$deployment-[a-z0-9]+-[a-z0-9]+'}) by (pod)",
@@ -3987,46 +3667,37 @@
           "step": 10
         }
       ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeRegions": [],
-      "timeShift": null,
       "title": "CPU Usage",
-      "tooltip": {
-        "shared": true,
-        "sort": 2,
-        "value_type": "individual"
-      },
-      "type": "graph",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
-        {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": 0,
-          "show": true
+      "type": "timeseries",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "showPoints": "never",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "spanNulls": false
+          },
+          "unit": "short",
+          "min": 0
         },
-        {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": false
+        "overrides": []
+      },
+      "options": {
+        "alertThreshold": true,
+        "legend": {
+          "displayMode": "list",
+          "showLegend": true,
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
         }
-      ],
-      "yaxis": {
-        "align": false,
-        "alignLevel": null
-      }
+      },
+      "pluginVersion": "12.3.0"
     },
     {
       "collapsed": false,
@@ -4035,7 +3706,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 204
+        "y": 207
       },
       "id": 5,
       "panels": [],
@@ -4044,164 +3715,18 @@
       "type": "row"
     },
     {
-      "aliasColors": {},
-      "bars": false,
-      "columns": [],
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "fill": 1,
-      "fontSize": "100%",
       "gridPos": {
         "h": 7,
         "w": 24,
         "x": 0,
-        "y": 205
+        "y": 208
       },
       "id": 1,
-      "legend": {
-        "avg": false,
-        "current": false,
-        "max": false,
-        "min": false,
-        "show": true,
-        "total": false,
-        "values": false
-      },
-      "lines": true,
-      "linewidth": 1,
       "links": [],
-      "nullPointMode": "null as zero",
-      "pageSize": null,
-      "percentage": false,
-      "pointradius": 5,
-      "points": false,
-      "renderer": "flot",
-      "scroll": true,
-      "seriesOverrides": [],
-      "showHeader": true,
-      "sort": {
-        "col": 1,
-        "desc": false
-      },
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
-      "styles": [
-        {
-          "alias": "Time",
-          "align": "auto",
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "pattern": "Time",
-          "type": "hidden"
-        },
-        {
-          "alias": "CPU Usage",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "link": false,
-          "linkTooltip": "Drill down",
-          "linkUrl": "",
-          "pattern": "Value #A",
-          "thresholds": [],
-          "type": "number",
-          "unit": "short"
-        },
-        {
-          "alias": "CPU Requests",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "link": false,
-          "linkTooltip": "Drill down",
-          "linkUrl": "",
-          "pattern": "Value #B",
-          "thresholds": [],
-          "type": "number",
-          "unit": "short"
-        },
-        {
-          "alias": "CPU Requests %",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "link": false,
-          "linkTooltip": "Drill down",
-          "linkUrl": "",
-          "pattern": "Value #C",
-          "thresholds": [],
-          "type": "number",
-          "unit": "percentunit"
-        },
-        {
-          "alias": "CPU Limits",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "link": false,
-          "linkTooltip": "Drill down",
-          "linkUrl": "",
-          "pattern": "Value #D",
-          "thresholds": [],
-          "type": "number",
-          "unit": "short"
-        },
-        {
-          "alias": "CPU Limits %",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "link": false,
-          "linkTooltip": "Drill down",
-          "linkUrl": "",
-          "pattern": "Value #E",
-          "thresholds": [],
-          "type": "number",
-          "unit": "percentunit"
-        },
-        {
-          "alias": "Pod",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "link": true,
-          "linkTooltip": "Drill down",
-          "linkUrl": "/d/6581e46e4e5c7ba40a07646395ef7b55/kubernetes-compute-resources-pod?var-namespace=$namespace&var-pod=$__cell",
-          "pattern": "pod",
-          "thresholds": [],
-          "type": "number",
-          "unit": "short"
-        },
-        {
-          "alias": "",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "pattern": "/.*/",
-          "thresholds": [],
-          "type": "string",
-          "unit": "short"
-        }
-      ],
       "targets": [
         {
           "expr": "sum(node_namespace_pod_container:container_cpu_usage_seconds_total:sum_irate{namespace=~'$namespace',pod=~'$deployment-[a-z0-9]+-[a-z0-9]+'}) by (pod)",
@@ -4249,42 +3774,204 @@
           "step": 10
         }
       ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "CPU Quota",
-      "tooltip": {
-        "shared": true,
-        "sort": 0,
-        "value_type": "individual"
-      },
-      "transform": "table",
-      "type": "table-old",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
+      "type": "table",
+      "transformations": [
         {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": 0,
-          "show": true
-        },
-        {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": false
+          "id": "merge",
+          "options": {
+            "reducers": []
+          }
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "displayName": "",
+          "custom": {
+            "align": null
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Time"
+              },
+              {
+                "id": "custom.hideFrom.viz",
+                "value": true
+              },
+              {
+                "id": "custom.align",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value #A"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "CPU Usage"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.align",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value #B"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "CPU Requests"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.align",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value #C"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "CPU Requests %"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.align",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value #D"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "CPU Limits"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.align",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value #E"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "CPU Limits %"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.align",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pod"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Pod"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Drill down",
+                    "url": "/d/6581e46e4e5c7ba40a07646395ef7b55/kubernetes-compute-resources-pod?var-namespace=$namespace&var-pod=$__cell",
+                    "targetBlank": false
+                  }
+                ]
+              },
+              {
+                "id": "custom.align",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      "options": {},
+      "pluginVersion": "12.3.0"
     },
     {
       "collapsed": false,
@@ -4293,7 +3980,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 212
+        "y": 215
       },
       "id": 6,
       "panels": [],
@@ -4302,50 +3989,18 @@
       "type": "row"
     },
     {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "fill": 1,
-      "fillGradient": 0,
       "gridPos": {
         "h": 7,
         "w": 24,
         "x": 0,
-        "y": 213
+        "y": 216
       },
-      "hiddenSeries": false,
       "id": 2,
-      "legend": {
-        "avg": false,
-        "current": false,
-        "max": false,
-        "min": false,
-        "show": true,
-        "total": false,
-        "values": false
-      },
-      "lines": true,
-      "linewidth": 1,
       "links": [],
-      "nullPointMode": "null as zero",
-      "options": {
-        "alertThreshold": true
-      },
-      "percentage": false,
-      "pluginVersion": "7.5.15",
-      "pointradius": 5,
-      "points": false,
-      "renderer": "flot",
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
       "targets": [
         {
           "expr": "sum(container_memory_working_set_bytes{namespace=~'$namespace', pod=~'$deployment-[a-z0-9]+-[a-z0-9]+', container!=''}) by (pod)",
@@ -4357,46 +4012,37 @@
           "step": 10
         }
       ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeRegions": [],
-      "timeShift": null,
       "title": "Memory Usage",
-      "tooltip": {
-        "shared": true,
-        "sort": 2,
-        "value_type": "individual"
-      },
-      "type": "graph",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
-        {
-          "format": "bytes",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": 0,
-          "show": true
+      "type": "timeseries",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "showPoints": "never",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "spanNulls": false
+          },
+          "unit": "bytes",
+          "min": 0
         },
-        {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": false
+        "overrides": []
+      },
+      "options": {
+        "alertThreshold": true,
+        "legend": {
+          "displayMode": "list",
+          "showLegend": true,
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
         }
-      ],
-      "yaxis": {
-        "align": false,
-        "alignLevel": null
-      }
+      },
+      "pluginVersion": "12.3.0"
     },
     {
       "collapsed": false,
@@ -4405,7 +4051,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 220
+        "y": 223
       },
       "id": 7,
       "panels": [],
@@ -4414,164 +4060,18 @@
       "type": "row"
     },
     {
-      "aliasColors": {},
-      "bars": false,
-      "columns": [],
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "fill": 1,
-      "fontSize": "100%",
       "gridPos": {
         "h": 7,
         "w": 24,
         "x": 0,
-        "y": 221
+        "y": 224
       },
       "id": 3,
-      "legend": {
-        "avg": false,
-        "current": false,
-        "max": false,
-        "min": false,
-        "show": true,
-        "total": false,
-        "values": false
-      },
-      "lines": true,
-      "linewidth": 1,
       "links": [],
-      "nullPointMode": "null as zero",
-      "pageSize": null,
-      "percentage": false,
-      "pointradius": 5,
-      "points": false,
-      "renderer": "flot",
-      "scroll": true,
-      "seriesOverrides": [],
-      "showHeader": true,
-      "sort": {
-        "col": 1,
-        "desc": true
-      },
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
-      "styles": [
-        {
-          "alias": "Time",
-          "align": "auto",
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "pattern": "Time",
-          "type": "hidden"
-        },
-        {
-          "alias": "Memory Usage",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "link": false,
-          "linkTooltip": "Drill down",
-          "linkUrl": "",
-          "pattern": "Value #A",
-          "thresholds": [],
-          "type": "number",
-          "unit": "decbytes"
-        },
-        {
-          "alias": "Memory Requests",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "link": false,
-          "linkTooltip": "Drill down",
-          "linkUrl": "",
-          "pattern": "Value #B",
-          "thresholds": [],
-          "type": "number",
-          "unit": "decbytes"
-        },
-        {
-          "alias": "Memory Requests %",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "link": false,
-          "linkTooltip": "Drill down",
-          "linkUrl": "",
-          "pattern": "Value #C",
-          "thresholds": [],
-          "type": "number",
-          "unit": "percentunit"
-        },
-        {
-          "alias": "Memory Limits",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "link": false,
-          "linkTooltip": "Drill down",
-          "linkUrl": "",
-          "pattern": "Value #D",
-          "thresholds": [],
-          "type": "number",
-          "unit": "decbytes"
-        },
-        {
-          "alias": "Memory Limits %",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "link": false,
-          "linkTooltip": "Drill down",
-          "linkUrl": "",
-          "pattern": "Value #E",
-          "thresholds": [],
-          "type": "number",
-          "unit": "percentunit"
-        },
-        {
-          "alias": "Pod",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "link": true,
-          "linkTooltip": "Drill down",
-          "linkUrl": "/d/6581e46e4e5c7ba40a07646395ef7b55/kubernetes-compute-resources-pod?var-namespace=$namespace&var-pod=$__cell",
-          "pattern": "pod",
-          "thresholds": [],
-          "type": "number",
-          "unit": "short"
-        },
-        {
-          "alias": "",
-          "align": "auto",
-          "colorMode": null,
-          "colors": [],
-          "dateFormat": "YYYY-MM-DD HH:mm:ss",
-          "decimals": 2,
-          "pattern": "/.*/",
-          "thresholds": [],
-          "type": "string",
-          "unit": "short"
-        }
-      ],
       "targets": [
         {
           "expr": "sum(container_memory_working_set_bytes{namespace=~'$namespace',pod=~'$deployment-[a-z0-9]+-[a-z0-9]+', container!=''}) by (pod)",
@@ -4619,42 +4119,204 @@
           "step": 10
         }
       ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Memory Quota",
-      "tooltip": {
-        "shared": true,
-        "sort": 0,
-        "value_type": "individual"
-      },
-      "transform": "table",
-      "type": "table-old",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
+      "type": "table",
+      "transformations": [
         {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": 0,
-          "show": true
-        },
-        {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": false
+          "id": "merge",
+          "options": {
+            "reducers": []
+          }
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "displayName": "",
+          "custom": {
+            "align": null
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Time"
+              },
+              {
+                "id": "custom.hideFrom.viz",
+                "value": true
+              },
+              {
+                "id": "custom.align",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value #A"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Memory Usage"
+              },
+              {
+                "id": "unit",
+                "value": "decbytes"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.align",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value #B"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Memory Requests"
+              },
+              {
+                "id": "unit",
+                "value": "decbytes"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.align",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value #C"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Memory Requests %"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.align",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value #D"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Memory Limits"
+              },
+              {
+                "id": "unit",
+                "value": "decbytes"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.align",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value #E"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Memory Limits %"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.align",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pod"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Pod"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Drill down",
+                    "url": "/d/6581e46e4e5c7ba40a07646395ef7b55/kubernetes-compute-resources-pod?var-namespace=$namespace&var-pod=$__cell",
+                    "targetBlank": false
+                  }
+                ]
+              },
+              {
+                "id": "custom.align",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      "options": {},
+      "pluginVersion": "12.3.0"
     },
     {
       "collapsed": false,
@@ -4663,7 +4325,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 228
+        "y": 231
       },
       "id": 15,
       "panels": [],
@@ -4672,50 +4334,18 @@
       "type": "row"
     },
     {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "$datasource",
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
       },
-      "fill": 1,
-      "fillGradient": 0,
       "gridPos": {
         "h": 6,
         "w": 24,
         "x": 0,
-        "y": 229
+        "y": 232
       },
-      "hiddenSeries": false,
       "id": 17,
-      "legend": {
-        "avg": false,
-        "current": false,
-        "max": false,
-        "min": false,
-        "show": true,
-        "total": false,
-        "values": false
-      },
-      "lines": true,
-      "linewidth": 1,
       "links": [],
-      "nullPointMode": "null",
-      "options": {
-        "alertThreshold": true
-      },
-      "percentage": false,
-      "pluginVersion": "7.5.15",
-      "pointradius": 2,
-      "points": false,
-      "renderer": "flot",
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
       "targets": [
         {
           "expr": "sum(irate(container_network_receive_bytes_total{namespace=~'$namespace',pod=~'$deployment-[a-z0-9]+-[a-z0-9]+'}[5m])) by (pod)",
@@ -4725,93 +4355,51 @@
           "refId": "A"
         }
       ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeRegions": [],
-      "timeShift": null,
       "title": "Receive Bandwidth",
-      "tooltip": {
-        "shared": true,
-        "sort": 2,
-        "value_type": "individual"
-      },
-      "type": "graph",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
-        {
-          "decimals": null,
-          "format": "Bps",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": "0",
-          "show": true
-        },
-        {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": false
-        }
-      ],
-      "yaxis": {
-        "align": false,
-        "alignLevel": null
-      }
-    },
-    {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "$datasource",
+      "type": "timeseries",
       "fieldConfig": {
-        "defaults": {},
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "showPoints": "never",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "spanNulls": false
+          },
+          "unit": "Bps",
+          "min": 0
+        },
         "overrides": []
       },
-      "fill": 1,
-      "fillGradient": 0,
+      "options": {
+        "alertThreshold": true,
+        "legend": {
+          "displayMode": "list",
+          "showLegend": true,
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.0"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
       "gridPos": {
         "h": 6,
         "w": 24,
         "x": 0,
-        "y": 235
+        "y": 238
       },
-      "hiddenSeries": false,
       "id": 18,
-      "legend": {
-        "avg": false,
-        "current": false,
-        "max": false,
-        "min": false,
-        "show": true,
-        "total": false,
-        "values": false
-      },
-      "lines": true,
-      "linewidth": 1,
       "links": [],
-      "nullPointMode": "null",
-      "options": {
-        "alertThreshold": true
-      },
-      "percentage": false,
-      "pluginVersion": "7.5.15",
-      "pointradius": 2,
-      "points": false,
-      "renderer": "flot",
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
       "targets": [
         {
           "expr": "sum(irate(container_network_transmit_bytes_total{namespace=~'$namespace',pod=~'$deployment-[a-z0-9]+-[a-z0-9]+'}[5m])) by (pod)",
@@ -4821,51 +4409,41 @@
           "refId": "A"
         }
       ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeRegions": [],
-      "timeShift": null,
       "title": "Transmit Bandwidth",
-      "tooltip": {
-        "shared": true,
-        "sort": 2,
-        "value_type": "individual"
-      },
-      "type": "graph",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
-        {
-          "format": "Bps",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": "0",
-          "show": true
+      "type": "timeseries",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "showPoints": "never",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "spanNulls": false
+          },
+          "unit": "Bps",
+          "min": 0
         },
-        {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": false
+        "overrides": []
+      },
+      "options": {
+        "alertThreshold": true,
+        "legend": {
+          "displayMode": "list",
+          "showLegend": true,
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
         }
-      ],
-      "yaxis": {
-        "align": false,
-        "alignLevel": null
-      }
+      },
+      "pluginVersion": "12.3.0"
     }
   ],
-  "refresh": "10s",
-  "schemaVersion": 27,
-  "style": "dark",
+  "refresh": "30s",
+  "schemaVersion": 42,
   "tags": [
     "3scale",
     "backend"
@@ -4914,7 +4492,10 @@
       },
       {
         "allValue": null,
-        "datasource": "$datasource",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${datasource}"
+        },
         "definition": "label_values(kube_pod_info{namespace='$namespace',pod=~'backend-.*'}, pod)",
         "description": null,
         "error": null,
@@ -4932,11 +4513,7 @@
         "regex": "/(.*)-[a-z0-9]+-[a-z0-9]+/",
         "skipUrlSync": false,
         "sort": 1,
-        "tagValuesQuery": "",
-        "tags": [],
-        "tagsQuery": "",
-        "type": "query",
-        "useTags": false
+        "type": "query"
       }
     ]
   },
@@ -4955,17 +4532,6 @@
       "1h",
       "2h",
       "1d"
-    ],
-    "time_options": [
-      "5m",
-      "15m",
-      "1h",
-      "6h",
-      "12h",
-      "24h",
-      "2d",
-      "7d",
-      "30d"
     ]
   },
   "timezone": "",
