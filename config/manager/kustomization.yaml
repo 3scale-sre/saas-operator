@@ -3,6 +3,6 @@ resources:
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 images:
-- name: controller
+- digest: sha256:3c4de30023c29e802604f6d8a44aba86ee11fb28c49e5a4a6726d32446104bcd
+  name: controller
   newName: quay.io/3scale-sre/saas-operator
-  newTag: test
