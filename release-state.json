@@ -171,7 +171,7 @@
       "channel": "alpha",
       "source": "161d42ec2459a5083b319c56c4c820532316611b",
       "request": "50758151018",
-      "phase": "catalog",
+      "phase": "published",
       "digests": {
         "operator": "sha256:089e0cfb98ea660ba716b659fc87ccfd8800ae352f642f44eed99701c3b2d50c",
         "bundle": "sha256:d72e39f7e4131ebfafbeec5c12f254e1e2b9657cbd28b673d9e5ea784ae882ac",
