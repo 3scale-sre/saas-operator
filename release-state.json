@@ -156,8 +156,10 @@
       "channel": "alpha",
       "source": "d07963c7577f22aa6ab08dff8651b41fb574b9a0",
       "request": "50758006756",
-      "phase": "prepared",
-      "digests": {},
+      "phase": "operator",
+      "digests": {
+        "operator": "sha256:5530116d616b063b7c3ad74df92be8a5fa59c237b53e994a00c3c2314f9809a3"
+      },
       "catalog_base": "d466f041bd96d1c2e5d8510957bc7ea740ea999a",
       "worktree": "17e86a52d97715968095443f3c4208de5cf1a95f"
     }
