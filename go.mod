@@ -7,7 +7,7 @@ go 1.26.7
 
 require (
 	dario.cat/mergo v1.0.2
-	github.com/3scale-sre/basereconciler v0.7.1
+	github.com/3scale-sre/basereconciler v0.7.2
 	github.com/3scale-sre/marin3r/api v0.13.6
 	github.com/MakeNowJust/heredoc v1.0.0
 	github.com/aws/aws-sdk-go-v2 v1.49.1
