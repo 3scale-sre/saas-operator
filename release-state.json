@@ -186,10 +186,10 @@
       "channel": "stable",
       "source": "161d42ec2459a5083b319c56c4c820532316611b",
       "request": "50769998921",
-      "phase": "reserved",
+      "phase": "prepared",
       "digests": {},
       "catalog_base": "f20372c9d5b76dcc94c0d180869acfbb06919082",
-      "worktree": "bcd077b6f246545619cd5ba91ea2902120a5321f"
+      "worktree": "9366a32f1ace3d7c384d55ab49a696a60b30ccf4"
     }
   ],
   "baseline": "0.26.3-alpha.5"
