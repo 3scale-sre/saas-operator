@@ -180,6 +180,16 @@
       "catalog_base": "aa019e526635696b664b92a4c48f0d7646a5f820",
       "worktree": "3da32b8151fc93c75a69fb5df19a53d0784ea860",
       "snapshot": "3da32b8151fc93c75a69fb5df19a53d0784ea860"
+    },
+    {
+      "version": "0.27.1",
+      "channel": "stable",
+      "source": "161d42ec2459a5083b319c56c4c820532316611b",
+      "request": "50769998921",
+      "phase": "reserved",
+      "digests": {},
+      "catalog_base": "f20372c9d5b76dcc94c0d180869acfbb06919082",
+      "worktree": "bcd077b6f246545619cd5ba91ea2902120a5321f"
     }
   ],
   "baseline": "0.26.3-alpha.5"
