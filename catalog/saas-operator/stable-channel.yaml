@@ -15,6 +15,9 @@ entries:
   - name: saas-operator.v0.27.0
     replaces: saas-operator.v0.26.3
     skipRange: '>=0.26.3 <0.27.0'
+  - name: saas-operator.v0.27.1
+    replaces: saas-operator.v0.27.0
+    skipRange: '>=0.27.0 <0.27.1'
 name: stable
 package: saas-operator
 schema: olm.channel
