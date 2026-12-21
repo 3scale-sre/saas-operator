@@ -1,0 +1,20 @@
+---
+entries:
+  - name: saas-operator.v0.25.0
+  - name: saas-operator.v0.25.1
+    replaces: saas-operator.v0.25.0
+  - name: saas-operator.v0.26.0
+    replaces: saas-operator.v0.25.1
+  - name: saas-operator.v0.26.1
+    replaces: saas-operator.v0.26.0
+  - name: saas-operator.v0.26.2
+    replaces: saas-operator.v0.26.1
+  - name: saas-operator.v0.26.3
+    replaces: saas-operator.v0.26.2
+    skipRange: '>=0.26.2 <0.26.3'
+  - name: saas-operator.v0.27.0
+    replaces: saas-operator.v0.26.3
+    skipRange: '>=0.26.3 <0.27.0'
+name: stable
+package: saas-operator
+schema: olm.channel
