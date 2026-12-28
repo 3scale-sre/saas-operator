@@ -30,7 +30,7 @@ var (
 )
 
 // Wrap creates a wrapper of v, which must be a pointer.
-// If v is not a pointer, Wrap simply returns v and do nothing.
+// If v is a nil pointer or is not a pointer, Wrap returns v unchanged.
 //
 // The wrapper is a deep clone of v's value. It holds a shadow copy to v internally.
 //
@@ -50,7 +50,7 @@ func Wrap(v interface{}) interface{} {
 	val := reflect.ValueOf(v)
 	pt := val.Type()
 
-	if val.Kind() != reflect.Ptr {
+	if val.Kind() != reflect.Ptr || val.IsNil() {
 		return v
 	}
 
@@ -92,7 +92,12 @@ func Wrap(v interface{}) interface{} {
 	})
 	runtime.KeepAlive(pw)
 
-	return field.Addr().Interface()
+	// Addr returns *T even when the caller passed a defined pointer type.
+	result := field.Addr()
+	if result.Type() != pt {
+		result = result.Convert(pt)
+	}
+	return result.Interface()
 }
 
 // wrapperTypeOf returns the internal wrapper type of the pointer type pt.
@@ -100,7 +105,7 @@ func Wrap(v interface{}) interface{} {
 // The wrapper is
 //
 //	struct {
-//	    T      <elem of pt>   // embedded, always at offset 0
+//	    T      <elem of pt>   // always at offset 0
 //	    Origin unsafe.Pointer
 //	}
 //
@@ -120,9 +125,8 @@ func wrapperTypeOf(pt reflect.Type) reflect.Type {
 
 	created := reflect.StructOf([]reflect.StructField{
 		{
-			Name:      "T",
-			Type:      pt.Elem(),
-			Anonymous: true,
+			Name: "T",
+			Type: pt.Elem(),
 		},
 		{
 			Name: "Origin",
@@ -151,8 +155,11 @@ func isWrapped(val reflect.Value) bool {
 		return false
 	}
 
-	_, ok := wrapped.Load(uintptr(val.Pointer()))
-	return ok
+	// A pointer to the first field of a wrapped struct, or to the first element
+	// of a wrapped array, has the wrapper's address too, so the address alone
+	// does not identify a wrapped value.
+	origin := originOf(val)
+	return origin.IsValid() && origin.Type().Elem() == val.Type().Elem()
 }
 
 // originOf returns the original pointer stored for a wrapped value.

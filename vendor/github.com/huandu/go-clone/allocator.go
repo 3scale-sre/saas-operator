@@ -121,6 +121,8 @@ func (a *Allocator) clone(val reflect.Value, inCustomFunc bool) reflect.Value {
 
 // CloneSlowly recursively deep clone val to a new value with memory allocated from a.
 // It marks all cloned values internally, thus it can clone v with cycle pointer.
+// When called from a custom clone func (inCustomFunc), it uses the single-pass
+// path so that skipCustomFuncValue prevents infinite recursion.
 func (a *Allocator) CloneSlowly(val reflect.Value) reflect.Value {
 	return a.cloneSlowly(val, true)
 }
@@ -130,19 +132,19 @@ func (a *Allocator) cloneSlowly(val reflect.Value, inCustomFunc bool) reflect.Va
 		return val
 	}
 
-	state := &cloneState{
-		allocator: a,
-		visited:   visitMap{},
-		invalid:   invalidPointers{},
-	}
-
 	if inCustomFunc {
-		state.skipCustomFuncValue = val
+		state := &cloneState{
+			allocator:           a,
+			visited:             visitMap{},
+			invalid:             invalidPointers{},
+			skipCustomFuncValue: val,
+		}
+		cloned := state.clone(val)
+		state.fix(cloned)
+		return cloned
 	}
 
-	cloned := state.clone(val)
-	state.fix(cloned)
-	return cloned
+	return cloneSlowlyTwoPass(a, val)
 }
 
 func (a *Allocator) loadStructType(t reflect.Type) (st structType) {
@@ -153,7 +155,7 @@ func (a *Allocator) loadStructType(t reflect.Type) (st structType) {
 	}
 
 	num := t.NumField()
-	zeroFeilds := make([]structFieldSize, 0, num)
+	zeroFields := make([]structFieldSize, 0, num)
 	pointerFields := make([]structFieldType, 0, num)
 
 	// Find pointer fields in depth-first order.
@@ -164,9 +166,11 @@ func (a *Allocator) loadStructType(t reflect.Type) (st structType) {
 		tag := field.Tag.Get(fieldTagName)
 
 		if tag == fieldTagValueSkip || tag == fieldTagValueSkipAlias {
-			zeroFeilds = append(zeroFeilds, structFieldSize{
-				Offset: field.Offset,
-				Size:   uintptr(ft.Size()),
+			zeroFields = append(zeroFields, structFieldSize{
+				Index:       i,
+				Offset:      field.Offset,
+				Size:        uintptr(ft.Size()),
+				HasPointers: hasPointers(ft),
 			})
 			continue
 		}
@@ -206,8 +210,8 @@ func (a *Allocator) loadStructType(t reflect.Type) (st structType) {
 
 	st = structType{}
 
-	if len(zeroFeilds) != 0 {
-		st.ZeroFields = append(st.ZeroFields, zeroFeilds...)
+	if len(zeroFields) != 0 {
+		st.ZeroFields = append(st.ZeroFields, zeroFields...)
 	}
 
 	if len(pointerFields) != 0 {
@@ -230,22 +234,25 @@ func (a *Allocator) loadStructType(t reflect.Type) (st structType) {
 	return
 }
 
-func (a *Allocator) lookupStructType(t reflect.Type) (st structType, ok bool) {
-	var v interface{}
-	current := a
+// Only explicit MarkAsScalar registrations are inherited. Computed field
+// lists depend on the allocator's IsScalar and custom clone functions.
+type scalarMarker struct{}
 
-	for current != nil {
-		v, ok = current.cachedStructTypes.Load(t)
-
-		if ok {
-			st = v.(structType)
-			return
+func (a *Allocator) lookupStructType(t reflect.Type) (structType, bool) {
+	for current := a; current != nil; current = current.parent {
+		v, ok := current.cachedStructTypes.Load(t)
+		if !ok {
+			continue
 		}
-
-		current = current.parent
+		if _, marked := v.(scalarMarker); marked {
+			return zeroStructType, true
+		}
+		if current == a {
+			return v.(structType), true
+		}
 	}
 
-	return
+	return structType{}, false
 }
 
 func (a *Allocator) isOpaquePointer(t reflect.Type) (ok bool) {
@@ -280,7 +287,7 @@ func (a *Allocator) MarkAsScalar(t reflect.Type) {
 		return
 	}
 
-	a.cachedStructTypes.Store(t, zeroStructType)
+	a.cachedStructTypes.Store(t, scalarMarker{})
 }
 
 // MarkAsOpaquePointer marks t as an opaque pointer so that all clone methods will copy t by value.
