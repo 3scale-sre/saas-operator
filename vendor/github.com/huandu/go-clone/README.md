@@ -2,8 +2,6 @@
 
 [![Go](https://github.com/huandu/go-clone/workflows/Go/badge.svg)](https://github.com/huandu/go-clone/actions)
 [![Go Doc](https://godoc.org/github.com/huandu/go-clone?status.svg)](https://pkg.go.dev/github.com/huandu/go-clone)
-[![Go Report](https://goreportcard.com/badge/github.com/huandu/go-clone)](https://goreportcard.com/report/github.com/huandu/go-clone)
-[![Coverage Status](https://coveralls.io/repos/github/huandu/go-clone/badge.svg?branch=master)](https://coveralls.io/github/huandu/go-clone?branch=master)
 
 Package `clone` provides functions to deep clone any Go data. It also provides a wrapper to protect a pointer from any unexpected mutation.
 
@@ -53,7 +51,7 @@ node2.Next = node3
 node3.Next = node1
 
 // We must use `Slowly` to clone a circular linked list.
-node := Slowly(node1).(*ListNode)
+node := clone.Slowly(node1).(*ListNode)
 
 for i := 0; i < 10; i++ {
     fmt.Println(node.Data)
@@ -77,7 +75,7 @@ original := &MyType{
 }
 
 // The type of cloned is *MyType instead of interface{}.
-cloned := Clone(original)
+cloned := clone.Clone(original)
 println(cloned.Foo) // Output: bar
 ```
 

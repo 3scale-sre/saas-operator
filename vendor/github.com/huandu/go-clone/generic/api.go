@@ -5,7 +5,7 @@
 // It also provides a wrapper to protect a pointer from any unexpected mutation.
 //
 // This package is only a proxy to original go-clone package with generic support.
-// To minimize the maintenace cost, there is no doc in this package.
+// To minimize the maintenance cost, there is no doc in this package.
 // Please read the document in https://pkg.go.dev/github.com/huandu/go-clone instead.
 package clone
 
@@ -22,19 +22,23 @@ type AllocatorMethods = clone.AllocatorMethods
 type Cloner = clone.Cloner
 
 func Clone[T any](t T) T {
-	return clone.Clone(t).(T)
+	v, _ := clone.Clone(t).(T)
+	return v
 }
 
 func Slowly[T any](t T) T {
-	return clone.Slowly(t).(T)
+	v, _ := clone.Slowly(t).(T)
+	return v
 }
 
 func Wrap[T any](t T) T {
-	return clone.Wrap(t).(T)
+	v, _ := clone.Wrap(t).(T)
+	return v
 }
 
 func Unwrap[T any](t T) T {
-	return clone.Unwrap(t).(T)
+	v, _ := clone.Unwrap(t).(T)
+	return v
 }
 
 func Undo[T any](t T) {
